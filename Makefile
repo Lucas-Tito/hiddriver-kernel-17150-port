@@ -7,12 +7,20 @@ PROJECT_NAME ?= hiddriver
 WINDOWS_SHIM := wine
 
 # DIAG=1: diagnostic build (log, heartbeat, notification, stage file). STAGE: stage of the use
-# build (3 = USB reset like upstream, picks up controllers plugged at boot; 2 = no USB reset).
-# INPUTD: 1 = input through the kernel's XInputdReadState, like upstream v0.6+ (original Xbox
-# games); 0 = the v0.5 way, through xam's XamInputGetState. Each variant has its own folder.
+# build (2 = no global USB reset, the default since v0.7; 3 = the global reset like upstream, which
+# leaves the internal Wi-Fi without its driver). INPUTD: 1 = input through the kernel's
+# XInputdReadState, like upstream v0.6+ (original Xbox games); 0 = the v0.5 way, through xam's
+# XamInputGetState. Each variant has its own folder.
+# WGC20: 1 = third-party XInput pads on 17150: authentication patch (replaces the UsbdSecPatch
+# plugin), reports longer than 20 bytes, the WgcAddDevice endpoint check and distinct identities
+# for clones that share a serial.
+# BOOTSCAN: 2 = after load, reset only the USB ports whose device no driver took (controllers
+# plugged at boot), instead of the global reset; 1 = only read and log them; 0 = off.
 DIAG ?= 0
-STAGE ?= 3
+STAGE ?= 2
 INPUTD ?= 1
+WGC20 ?= 1
+BOOTSCAN ?= 2
 VARIANT := $(if $(filter 1,$(DIAG)),diag,uso)$(if $(filter 0,$(INPUTD)),-xam)
 BUILD_DIR ?= build/$(VARIANT)
 OUT_DIR := $(BUILD_DIR)/bin
@@ -38,7 +46,8 @@ CXX_FLAGS := -c -Zi -nologo -W0 -D NDEBUG -D _XBOX -D LTCG -D _MBCS \
              -fp:fast -fp:except- -Zc:wchar_t -Zc:forScope -openmp- \
              -Fd"$(INT_DIR)/vc100.pdb" $(INCLUDES) \
              -D HIDDRIVER_DIAG=$(DIAG) -D HIDDRIVER_STAGE=$(STAGE) \
-             -D HIDDRIVER_INPUTD=$(INPUTD)
+             -D HIDDRIVER_INPUTD=$(INPUTD) -D HIDDRIVER_WGC20=$(WGC20) \
+             -D HIDDRIVER_BOOTSCAN=$(BOOTSCAN)
 
 LD_FLAGS := -NOLOGO -DLL -LTCG -DEBUG -RELEASE -OPT:REF -OPT:ICF \
             -PDB:"$(OUT_DIR)/$(PROJECT_NAME).pdb" -XEX:NO
@@ -58,7 +67,7 @@ $(OUT_DIR)/$(PROJECT_NAME).dll: $(OBJS)
 
 # Every object also depends on the headers, the Makefile and a stamp named after the switches,
 # so a changed header (Detours.h) or a different STAGE in the same folder rebuilds everything.
-FLAGS_STAMP := $(INT_DIR)/flags-diag$(DIAG)-stage$(STAGE)-inputd$(INPUTD).stamp
+FLAGS_STAMP := $(INT_DIR)/flags-diag$(DIAG)-stage$(STAGE)-inputd$(INPUTD)-wgc$(WGC20)-scan$(BOOTSCAN).stamp
 
 $(FLAGS_STAMP):
 	@mkdir -p $(@D)

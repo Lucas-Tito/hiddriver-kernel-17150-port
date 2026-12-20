@@ -15,9 +15,10 @@
 //   HIDDRIVER_DIAG  0 = use build, like upstream: no log, no notification, no stage file and only
 //                       the hooks the controllers need. 1 = diagnostic build (log on the HDD,
 //                       heartbeat, notification, hiddriver_etapa.txt, read-only USB loggers).
-//   HIDDRIVER_STAGE stage of the use build: 3 = with the USB reset, like upstream (picks up
-//                   controllers plugged at boot); 2 = hooks only, controllers plugged after boot.
-//                   Both validated on 17150; see issue #2 about the reset and the internal Wi-Fi.
+//   HIDDRIVER_STAGE stage of the use build: 2 = hooks only, no global USB reset (default; with
+//                   HIDDRIVER_BOOTSCAN 2, controllers plugged at boot are picked up by resetting
+//                   only their port); 3 = the global USB reset like upstream, which leaves the
+//                   internal Wi-Fi without its driver (issue #2 of the fork).
 //   HIDDRIVER_INPUTD 1 = input reaches the system through the kernel's XInputdReadState, like
 //                    upstream v0.6+; this is what makes original Xbox games see the controller.
 //                    0 = the v0.5 way, hooking xam's XamInputGetState (360 games and dashboard only).
@@ -25,10 +26,21 @@
 #define HIDDRIVER_DIAG 0
 #endif
 #ifndef HIDDRIVER_STAGE
-#define HIDDRIVER_STAGE 3
+#define HIDDRIVER_STAGE 2
 #endif
+//   HIDDRIVER_WGC20  1 = let the kernel's wired XInput driver accept reports longer than 20 bytes
+//                    (third-party pads like the Flydigi Vader 4 Pro), 17150 only. Diag letter 'w' skips it.
+//   HIDDRIVER_BOOTSCAN 1 = after load, read and log the USB port nodes (to pick up controllers
+//                    plugged at boot without the global reset that kills the internal Wi-Fi);
+//                    2 = also reset the nodes no driver claimed, only at stage 2. Diag letter 'v' skips it.
 #ifndef HIDDRIVER_INPUTD
 #define HIDDRIVER_INPUTD 1
+#endif
+#ifndef HIDDRIVER_WGC20
+#define HIDDRIVER_WGC20 0
+#endif
+#ifndef HIDDRIVER_BOOTSCAN
+#define HIDDRIVER_BOOTSCAN 0
 #endif
 
 bool HookEnabled(char letter); // diag build: letters in hiddriver_etapa.txt switch things off
@@ -1612,6 +1624,459 @@ void ApplyUsbResetPatches17150() {
 	LogReadback("registro duplo 2", (void*)0x800D9E20);
 }
 
+#if HIDDRIVER_WGC20
+// Wired XInput pads that send more than 20 bytes (Flydigi Vader 4 Pro in XInput mode, the
+// Direwolf 4 dongle: 32-byte transfers, the standard report followed by motion data) lose every
+// report: the kernel's WGC driver only accepts an interrupt-IN transfer of exactly 0x14 bytes.
+// Same patch as EinTim23/hiddriver360 PR #123 (armabpnewhavenboi): bne cr6 -> blt cr6, same
+// target, so transfers of at least 20 bytes pass. The driver's IN buffers are 64 bytes and it
+// reads only the first 20; genuine pads send exactly 20, and the 00 14 header checks right
+// after still filter non-input messages. The 10-instruction pattern of the PR matches exactly
+// once in the 17150 dump, at 0x800FA3E8; every word is checked before writing.
+void ApplyWgcLengthPatch17150() {
+	bool ok = Expect(0x800FA3E8, 0x817F0024, 0, "WGC len (lwz r11,0x24)") &&
+		Expect(0x800FA3EC, 0x83BF001C, 0, "WGC len (lwz r29,0x1C)") &&
+		Expect(0x800FA3F0, 0x2B0B0014, 0, "WGC len (cmplwi 0x14)") &&
+		Expect(0x800FA3F4, 0x995F0098, 0, "WGC len (stb)") &&
+		Expect(0x800FA3F8, 0x409A0164, 0x41980164, "WGC len (bne cr6)") &&
+		Expect(0x800FA3FC, 0x897D0000, 0, "WGC len (lbz type)") &&
+		Expect(0x800FA400, 0x280B0000, 0, "WGC len (cmplwi 0)") &&
+		Expect(0x800FA408, 0x897D0001, 0, "WGC len (lbz length)") &&
+		Expect(0x800FA40C, 0x2B0B0014, 0, "WGC len (cmplwi 0x14 b)");
+	if (!ok) {
+		DbgPrint("EINTIM: WGC length patch: pattern differs, nothing written\n");
+		return;
+	}
+	*(DWORD*)0x800FA3F8 = 0x41980164;
+	FlushCodeRange((void*)0x800FA3F8, 4);
+	LogReadback("WGC len (blt cr6)", (void*)0x800FA3F8);
+}
+
+// UsbdSecPatch's second patch, which its release only applies on the kernels it knows (17559
+// at 0x800F98E0, not 17150): in WgcAddDevice, the check after UsbdGetEndpointDescriptor(device,
+// 0, 3, 1) rejects a pad missing that interface (some custom firmwares), bne cr6,0x10 -> b 0x10.
+// On 17150 it is at 0x800FA848; the bl right before goes to 0x800D92F8, ordinal 744
+// (UsbdGetEndpointDescriptor). The auth patch (ordinal 745) is still the UsbdSecPatch plugin's.
+// Two third-party pads at once take each other's player (the 8BitDo 2C and 3C did). At the end of
+// WgcAddDevice the kernel asks the pad for its 32-bit serial (vendor request C0 01), and
+// WgcBindToUser hands it to xam's XamUserBindDeviceCallback as the device identity (17150: the
+// only call is at 0x800FA2D4, inside the wired driver; the internal wireless receiver has its own
+// driver). Clones all answer the same constant (0x1E1E1E1E on GameSir dongles,
+// manoel0810/usbdsec-multi), so xam takes the second one for the first reconnecting.
+//
+// usbdsec-multi nops the serial check so the identity is always the USB node, which a genuine pad
+// loses on every replug (the node is reallocated, port/logs/teste_reset_porta1.txt). Instead,
+// like ripdajacker/UsbdSecPatch-Multi, the identity is changed only when another connected wired
+// pad already uses it, to the lowest free variant. A genuine pad (unique serial) is never touched;
+// a clone replugged while the others stay gets the same variant back, so xam sees it reconnecting.
+// Only wired contexts (0x2000000x) are handled; ours (0x1000000x) and the rest pass through.
+Detour XamUserBindDeviceDetour;
+#define BIND_SLOTS 8
+struct WiredBinding {
+	DWORD context;   // 0 = free
+	DWORD serial;    // what the kernel passed
+	DWORD identity;  // what xam got
+};
+static WiredBinding g_wiredBindings[BIND_SLOTS];
+
+static bool IdentityInUse(DWORD identity, DWORD exceptContext) {
+	for (int i = 0; i < BIND_SLOTS; i++)
+		if (g_wiredBindings[i].context && g_wiredBindings[i].context != exceptContext && g_wiredBindings[i].identity == identity)
+			return true;
+	return false;
+}
+
+int XamUserBindDeviceHook(unsigned int controllerId, unsigned int context, unsigned __int8 category, bool disconnect, unsigned __int8* userIndex) {
+	xam_user_bind_device_callback_func_t original = XamUserBindDeviceDetour.GetOriginal<xam_user_bind_device_callback_func_t>();
+	if ((context & 0xF0000000) != 0x20000000)
+		return original(controllerId, context, category, disconnect, userIndex);
+
+	WiredBinding* entry = nullptr;
+	for (int i = 0; i < BIND_SLOTS && !entry; i++)
+		if (g_wiredBindings[i].context == context)
+			entry = &g_wiredBindings[i];
+
+	if (disconnect) {
+		// unbind with the identity xam got at bind time
+		DWORD identity = entry ? entry->identity : controllerId;
+		DbgPrintSync("EINTIM: wired unbind ctx %08X cat %d serial %08X -> id %08X\n", context, category, controllerId, identity);
+		if (entry && category == 0)
+			entry->context = 0; // the gamepad is gone; other categories (headset) share the identity
+		return original(identity, context, category, disconnect, userIndex);
+	}
+
+	if (!entry || entry->serial != controllerId) {
+		if (!entry)
+			for (int i = 0; i < BIND_SLOTS && !entry; i++)
+				if (!g_wiredBindings[i].context)
+					entry = &g_wiredBindings[i];
+		if (!entry) // table full: leave it to xam
+			return original(controllerId, context, category, disconnect, userIndex);
+		DWORD identity = controllerId;
+		for (DWORD k = 1; IdentityInUse(identity, context) && k < 64; k++)
+			identity = controllerId + k;
+		entry->context = context;
+		entry->serial = controllerId;
+		entry->identity = identity;
+	}
+	DbgPrintSync("EINTIM: wired bind ctx %08X cat %d serial %08X -> id %08X\n", context, category, controllerId, entry->identity);
+	return original(entry->identity, context, category, disconnect, userIndex);
+}
+
+// UsbdSecPatch's first patch: UsbdIsDeviceAuthenticated (ordinal 745) always answers true, so a
+// third-party XInput pad that fails Microsoft's authentication is accepted (without it the wired
+// driver rejects the 045E:028E pads with C0051012, port/logs/teste_controles.txt). With this in the
+// driver the UsbdSecPatch plugin is no longer needed; with both loaded the second one finds the
+// patch already there. On 17150 the export is at 0x800D9660; the dump was taken with UsbdSecPatch
+// loaded, so it shows the patched words, and the prologue is the usual mflr/stw before them.
+void ApplyUsbdAuthPatch17150() {
+	DWORD addr = 0;
+	HANDLE kernel = GetModuleHandleA("xboxkrnl.exe");
+	if (kernel)
+		XexGetProcedureAddress(kernel, 745, &addr);
+	bool ok = addr == 0x800D9660 &&
+		Expect(addr, 0x7D8802A6, 0x38600001, "UsbdIsDeviceAuthenticated") &&
+		Expect(addr + 4, 0x9181FFF8, 0x4E800020, "UsbdIsDeviceAuthenticated +4") &&
+		Expect(addr + 8, 0xFBC1FFE8, 0, "UsbdIsDeviceAuthenticated +8") &&
+		Expect(addr + 12, 0xFBE1FFF0, 0, "UsbdIsDeviceAuthenticated +12");
+	if (!ok) {
+		DbgPrint("EINTIM: auth patch: ordinal 745 at %08X differs, nothing written\n", addr);
+		return;
+	}
+	((DWORD*)addr)[0] = 0x38600001; // li r3, 1
+	((DWORD*)addr)[1] = 0x4E800020; // blr
+	FlushCodeRange((void*)addr, 8);
+	LogReadback("UsbdIsDeviceAuthenticated", (void*)addr);
+}
+
+void ApplyWgcEndpointPatch17150() {
+	bool ok = Expect(0x800FA838, 0x4BFDEAC1, 0, "WgcAddDevice (bl endpoint)") &&
+		Expect(0x800FA840, 0x2B180000, 0, "WgcAddDevice (cmplwi r24)") &&
+		Expect(0x800FA848, 0x409A0010, 0x48000010, "WgcAddDevice (bne cr6)") &&
+		Expect(0x800FA84C, 0x3C80C000, 0, "WgcAddDevice (lis C000)");
+	if (!ok) {
+		DbgPrint("EINTIM: WgcAddDevice patch: pattern differs, nothing written\n");
+		return;
+	}
+	*(DWORD*)0x800FA848 = 0x48000010;
+	FlushCodeRange((void*)0x800FA848, 4);
+	LogReadback("WgcAddDevice (b)", (void*)0x800FA848);
+}
+#endif // HIDDRIVER_WGC20
+
+#if HIDDRIVER_BOOTSCAN
+// ---- Controllers plugged in at boot, without the global USB reset ----
+//
+// The global reset (stage 3) re-runs UsbdDriverEntry, which empties the kernel's dynamic list of
+// class drivers; nomni.xex had registered the internal Wi-Fi (045E:02BC) there, so after the
+// reset the Wi-Fi has no driver (issue #2 of the fork). The narrower route, from the
+// lucasmaraia/hidforge360 fork (which took it from a fork for kernel 17511): walk the ports with
+// kernel exports and reset only the device nodes no driver claimed, so the kernel re-enumerates
+// that one device and HidAddDeviceHook gets it. Devices with a driver (Wi-Fi, USB storage, the
+// wireless receiver) are never touched.
+//   758 UsbdResetDevice   880 UsbdGetRootHubDeviceNode
+//   881 UsbdGetPortDeviceNode   886 KeCallAndWaitForDpcRoutine (runs a routine as a DPC on a CPU)
+// hidforge read the node layout on 17559: owner at +4, flags at +8, type at +11, root[8] & 3 is
+// the controller index. Not confirmed on 17150 yet: HIDDRIVER_BOOTSCAN 1 only reads and logs
+// (16 bytes of every node plus the VID/PID found at node+0x4C, where the enumeration hooks find
+// the device descriptor); 2 also resets the eligible nodes, and only without the global reset.
+
+typedef void (*bootscan_dpc_func_t)(void*, void*, void*, void*);
+typedef NTSTATUS (*bootscan_call_dpc_func_t)(bootscan_dpc_func_t, void*, DWORD, void*, void*);
+typedef BYTE* (*bootscan_root_node_func_t)(DWORD);
+typedef BYTE* (*bootscan_port_node_func_t)(BYTE*, DWORD);
+typedef void (*bootscan_reset_func_t)(BYTE*);
+
+static bootscan_call_dpc_func_t g_bsCallDpc;
+static bootscan_root_node_func_t g_bsRootNode;
+static bootscan_port_node_func_t g_bsPortNode;
+static bootscan_reset_func_t g_bsReset;
+static bool g_bsAllowReset = false;
+
+struct BootScanNode {
+	BYTE* node;
+	BYTE valid;     // first 16 bytes readable
+	BYTE eligible;  // no driver, single device, not one of ours
+	BYTE hasIds;    // a device descriptor sits at node+0x4C
+	WORD vid, pid;
+	DWORD words[4];
+};
+
+static BootScanNode g_bsNodes[32];   // 4 controllers x 8 ports
+static BYTE g_bsSeen[32];            // what was logged last, to log only changes
+static DWORD g_bsSeenWords[32][4];
+static BYTE g_bsPortDone[32];        // each port is reset at most once
+static BYTE* g_bsRoot[4];
+
+// Read-only copy of the memory around the node tables (the port nodes sit next to the root
+// nodes, 16 bytes each, and the interface handles HidAddDevice gets are a few hundred bytes
+// further). A composite device such as the EasySMX (two HID interfaces) has no owner on its port
+// node, like the internal wireless receiver; its interface nodes are what tell them apart.
+#define BS_REGION_MAX 0x900
+static BYTE g_bsRegion[BS_REGION_MAX];
+static BYTE g_bsRegionPrev[BS_REGION_MAX];
+static BYTE g_bsRegionValid[BS_REGION_MAX / 16];
+static BYTE g_bsRegionPrevValid[BS_REGION_MAX / 16];
+static DWORD g_bsRegionBase, g_bsRegionPrevBase;
+static volatile LONG g_bsDpcRan;
+static BYTE* volatile g_bsResetNode;
+static BYTE* volatile g_bsResetRoot;
+static volatile LONG g_bsResetDone;
+
+static __declspec(noinline) bool BsReadable(const void* p, DWORD length) {
+	if (!p)
+		return false;
+	BOOL first = MmIsAddressValid((PVOID)p);
+	BOOL last = MmIsAddressValid((PVOID)((const BYTE*)p + length - 1));
+	return first && last;
+}
+
+// hidforge's rule: no owner, no transitional/composite/hub bits, type 2 (no matched driver) or
+// 4 (single-interface device).
+//
+// 17150, read from memory copies (port/logs/teste_varredura3.txt): bits 3-4 of the type byte are
+// the controller, bits 0-2 the state (3 = device with several interfaces, 4 = single interface,
+// 5 = interface node). The last word is four node indexes: [12] ?, [13] parent, [14] first child,
+// [15] next sibling (0xFF = none). A device with several interfaces has no owner of its own: each
+// interface gets a child node owned by the driver that took it. The internal wireless receiver
+// (8 interfaces, XInput driver) and the other internal device have children; the EasySMX plugged
+// at boot (two HID interfaces, no driver took them before the plugin loaded) has none. So state 3
+// is accepted only without any child, i.e. no driver at all on any interface.
+// The kernel's HID class driver (17150; "-> 80162254 HID (HidAddDevice)" in the match logs).
+#define BS_HID_DRIVER 0x80162254
+
+// True when the device has at least one interface node and every one is owned by the kernel's HID
+// driver. The 8BitDo 3C receiver (2DC8:310A: XInput, boot keyboard, vendor HID) plugged at boot
+// looks like this: the keyboard interface is taken by the stock HID driver, and the XInput one was
+// refused because authentication was not patched yet (port/logs/teste_clones1.txt). Resetting it
+// lets the wired driver retry the XInput interface with the auth patch and the bind hook in place,
+// and lets HidAddDeviceHook see HID gamepads the stock driver took before the plugin loaded. The
+// internal wireless receiver (XInput wireless driver) and the Wi-Fi (nomni) never match.
+static bool BsOnlyHidChildren(const BYTE* node, const BYTE* root) {
+	BYTE parent = node[13], child = node[14];
+	if (!root || parent == 0xFF || child == 0xFF)
+		return false;
+	const BYTE* base = root - 16 * (DWORD)parent;
+	int count = 0;
+	for (int guard = 0; child != 0xFF && guard < 16; guard++) {
+		const BYTE* c = base + 16 * (DWORD)child;
+		if (!BsReadable(c, 16) || (c[11] & 7) != 5 || c[8] != node[8]) // interface node of this device
+			return false;
+		if (*(const DWORD*)(c + 4) != BS_HID_DRIVER)
+			return false;
+		count++;
+		child = c[15];
+	}
+	return count > 0 && child == 0xFF;
+}
+
+static bool BsEligible(const BYTE* node, const BYTE* root) {
+	DWORD owner = *(const DWORD*)(node + 4);
+	BYTE flags = node[8], type = node[11];
+	if ((flags & 0xE0) || (type & 0xE0))
+		return false;
+	BYTE state = type & 7;
+	if (owner)
+		return false;
+	return state == 2 || state == 4 || (state == 3 && (node[14] == 0xFF || BsOnlyHidChildren(node, root)));
+}
+
+static bool BsIsOurs(const BYTE* node) {
+	for (int i = 0; i < 4; i++)
+		if ((const BYTE*)connectedControllers[i].deviceHandle == node)
+			return true;
+	return false;
+}
+
+// Runs at DPC level on processor 2, next to the kernel's own USB DPCs: only reads and copies.
+static void BootScanDpc(void*, void*, void*, void*) {
+	InterlockedExchange(&g_bsDpcRan, 1);
+	for (DWORD c = 0; c < 4; c++) {
+		BYTE* root = g_bsRootNode(c);
+		g_bsRoot[c] = root;
+		if (!BsReadable(root, 16) || (root[8] & 3) != c)
+			continue;
+		for (DWORD p = 0; p < 8; p++) {
+			BootScanNode* rec = &g_bsNodes[c * 8 + p];
+			rec->node = g_bsPortNode(root, p);
+			if (!BsReadable(rec->node, 16))
+				continue;
+			rec->valid = 1;
+			memcpy(rec->words, rec->node, 16);
+			rec->eligible = BsEligible(rec->node, root) && !BsIsOurs(rec->node);
+			const BYTE* dd = rec->node + 0x4C;
+			if (BsReadable(dd, 18) && dd[0] == 0x12 && dd[1] == 0x01) {
+				rec->hasIds = 1;
+				rec->vid = (WORD)(dd[8] | (dd[9] << 8));
+				rec->pid = (WORD)(dd[10] | (dd[11] << 8));
+			}
+		}
+	}
+
+	// Region from just below the lowest root node to past the highest, copied line by line
+	DWORD lo = 0xFFFFFFFF, hi = 0;
+	for (int c = 0; c < 4; c++) {
+		DWORD r = (DWORD)g_bsRoot[c];
+		if (!r || !BsReadable(g_bsRoot[c], 16))
+			continue;
+		if (r < lo) lo = r;
+		if (r > hi) hi = r;
+	}
+	g_bsRegionBase = 0;
+	if (lo == 0xFFFFFFFF)
+		return;
+	DWORD base = (lo & ~0xFu) - 0x80;
+	DWORD end = (hi & ~0xFu) + 0x200;
+	if (end - base > BS_REGION_MAX)
+		end = base + BS_REGION_MAX;
+	g_bsRegionBase = base;
+	for (DWORD line = 0; line < BS_REGION_MAX / 16; line++) {
+		BYTE* src = (BYTE*)(base + line * 16);
+		g_bsRegionValid[line] = (base + line * 16 < end) && BsReadable(src, 16);
+		if (g_bsRegionValid[line])
+			memcpy(g_bsRegion + line * 16, src, 16);
+	}
+}
+
+// Logs the lines of the region that changed since the last call (all of them the first time)
+static void BsLogRegion(const char* when) {
+	if (!g_bsRegionBase)
+		return;
+	bool first = g_bsRegionPrevBase != g_bsRegionBase;
+	int logged = 0;
+	for (DWORD line = 0; line < BS_REGION_MAX / 16; line++) {
+		if (!g_bsRegionValid[line] && !g_bsRegionPrevValid[line])
+			continue;
+		const BYTE* b = g_bsRegion + line * 16;
+		if (!first && g_bsRegionValid[line] == g_bsRegionPrevValid[line] && !memcmp(b, g_bsRegionPrev + line * 16, 16))
+			continue;
+		const DWORD* w = (const DWORD*)b;
+		if (g_bsRegionValid[line])
+			DbgPrint("EINTIM: mem %s %08X: %08X %08X %08X %08X\n", when, g_bsRegionBase + line * 16, w[0], w[1], w[2], w[3]);
+		else
+			DbgPrint("EINTIM: mem %s %08X: (ilegivel)\n", when, g_bsRegionBase + line * 16);
+		if (++logged % 32 == 0)
+			Sleep(200); // let the flush thread empty the 256-line log ring
+	}
+	if (logged)
+		DbgPrint("EINTIM: mem %s: %d linha(s), base %08X\n", when, logged, g_bsRegionBase);
+	memcpy(g_bsRegionPrev, g_bsRegion, sizeof(g_bsRegion));
+	memcpy(g_bsRegionPrevValid, g_bsRegionValid, sizeof(g_bsRegionValid));
+	g_bsRegionPrevBase = g_bsRegionBase;
+}
+
+// Resets one node, after checking again that it is still unclaimed.
+static void BootResetDpc(void*, void*, void*, void*) {
+	BYTE* node = g_bsResetNode;
+	if (BsReadable(node, 16) && BsEligible(node, g_bsResetRoot) && !BsIsOurs(node)) {
+		g_bsReset(node);
+		InterlockedExchange(&g_bsResetDone, 1);
+	}
+}
+
+static bool BsResolve(HANDLE kernel, DWORD ordinal, DWORD expectedAddr, DWORD w0, DWORD w1, const char* what, void** out) {
+	DWORD addr = 0;
+	XexGetProcedureAddress(kernel, ordinal, &addr);
+	DbgPrint("EINTIM: boot scan: ordinal %d %s at %08X (dump: %08X)\n", ordinal, what, addr, expectedAddr);
+	if (addr != expectedAddr)
+		return false;
+	bool ok = Expect(addr, w0, 0, what) && (!w1 || Expect(addr + 4, w1, 0, what));
+	*out = (void*)addr;
+	return ok;
+}
+
+unsigned int __stdcall BootScanThread(void*) {
+	Sleep(1000); // first pass 1 s after load; later passes catch devices still enumerating
+
+	HANDLE kernel = GetModuleHandleA("xboxkrnl.exe");
+	void *call = nullptr, *root = nullptr, *port = nullptr, *reset = nullptr;
+	// Addresses and first instructions from the 17150 dump. 880 and 881 begin with
+	// lis 0x801A (0x801B on 17559): same code, data moved.
+	bool ok = kernel &&
+		BsResolve(kernel, 886, 0x80071D00, 0x7D8802A6, 0, "KeCallAndWaitForDpcRoutine", &call) &&
+		BsResolve(kernel, 880, 0x800D9648, 0x3D60801A, 0x546A103A, "UsbdGetRootHubDeviceNode", &root) &&
+		BsResolve(kernel, 881, 0x800D94B0, 0x89230008, 0x3D40801A, "UsbdGetPortDeviceNode", &port) &&
+		BsResolve(kernel, 758, 0x800D9A70, 0x38800001, 0x4BFFFF34, "UsbdResetDevice", &reset);
+	if (!ok) {
+		DbgPrint("EINTIM: boot scan: kernel check failed, nothing done\n");
+		return 0;
+	}
+	g_bsCallDpc = (bootscan_call_dpc_func_t)call;
+	g_bsRootNode = (bootscan_root_node_func_t)root;
+	g_bsPortNode = (bootscan_port_node_func_t)port;
+	g_bsReset = (bootscan_reset_func_t)reset;
+	DbgPrint("EINTIM: boot scan: start (%s)\n", g_bsAllowReset ? "resets unclaimed nodes" : "read only");
+
+	// Every 500 ms from 1 s to ~12 s after load, like hidforge: early, so a Bluetooth adapter is
+	// reset before its pad pairs. A node still enumerating is simply seen again on the next pass.
+	int resets = 0;
+	for (int pass = 0; pass < 23; pass++) {
+		memset(g_bsNodes, 0, sizeof(g_bsNodes));
+		InterlockedExchange(&g_bsDpcRan, 0);
+		NTSTATUS status = g_bsCallDpc(BootScanDpc, nullptr, 2, nullptr, nullptr);
+		if (!NT_SUCCESS(status) || !g_bsDpcRan) {
+			DbgPrint("EINTIM: boot scan pass %d: DPC status %08X, ran %d; stopping\n", pass, status, g_bsDpcRan);
+			break;
+		}
+		if (pass == 0)
+			DbgPrint("EINTIM: boot scan: root nodes %p %p %p %p\n", g_bsRoot[0], g_bsRoot[1], g_bsRoot[2], g_bsRoot[3]);
+		BsLogRegion("boot");
+		for (int i = 0; i < 32; i++) {
+			BootScanNode* rec = &g_bsNodes[i];
+			bool changed = rec->valid != g_bsSeen[i] || (rec->valid && memcmp(rec->words, g_bsSeenWords[i], 16));
+			if (changed) {
+				if (rec->valid)
+					// DiagLog takes at most 14 arguments: owner is the second word, flags and type
+					// are the first and last byte of the third
+					DbgPrint("EINTIM: boot pass %d c%d p%d node %p: %08X owner %08X %08X %08X flags %02X type %02X VID %04X PID %04X%s%s\n",
+						pass, i / 8, i % 8, rec->node, rec->words[0], rec->words[1], rec->words[2], rec->words[3],
+						rec->words[2] >> 24, rec->words[2] & 0xFF, rec->vid, rec->pid,
+						rec->hasIds ? "" : " (sem descritor)", rec->eligible ? " SEM DRIVER" : "");
+				else
+					DbgPrint("EINTIM: boot pass %d c%d p%d: gone\n", pass, i / 8, i % 8);
+				g_bsSeen[i] = rec->valid;
+				memcpy(g_bsSeenWords[i], rec->words, 16);
+			}
+			if (!rec->valid || !rec->eligible || g_bsPortDone[i] || !g_bsAllowReset)
+				continue;
+			g_bsPortDone[i] = 1;
+			g_bsResetNode = rec->node;
+			g_bsResetRoot = g_bsRoot[i / 8];
+			InterlockedExchange(&g_bsResetDone, 0);
+			status = g_bsCallDpc(BootResetDpc, nullptr, 2, nullptr, nullptr);
+			DbgPrint("EINTIM: boot reset pass %d c%d p%d node %p VID %04X PID %04X: DPC %08X, %s\n", pass, i / 8, i % 8,
+				rec->node, rec->vid, rec->pid, status, g_bsResetDone ? "reset sent" : "skipped (node changed)");
+			if (g_bsResetDone)
+				resets++;
+			Sleep(1000); // one device initialising at a time
+		}
+		Sleep(500);
+	}
+	DbgPrint("EINTIM: boot scan: done, %d reset(s)\n", resets);
+
+#if HIDDRIVER_DIAG
+	// Keep watching for 5 minutes, every 2 s, logging only what changed: a replug of the
+	// controller shows which nodes and interface handles it gets.
+	for (int i = 0; i < 150; i++) {
+		Sleep(2000);
+		memset(g_bsNodes, 0, sizeof(g_bsNodes));
+		InterlockedExchange(&g_bsDpcRan, 0);
+		NTSTATUS status = g_bsCallDpc(BootScanDpc, nullptr, 2, nullptr, nullptr);
+		if (!NT_SUCCESS(status) || !g_bsDpcRan)
+			break;
+		BsLogRegion("depois");
+	}
+	DbgPrint("EINTIM: boot scan: watch over\n");
+#endif
+	return 0;
+}
+
+void StartBootScan(bool allowReset) {
+	g_bsAllowReset = allowReset;
+	MakeThread((LPTHREAD_START_ROUTINE)BootScanThread, nullptr);
+}
+#endif // HIDDRIVER_BOOTSCAN
+
 // XNotify drops notifications queued from the system process unless this branch in xam
 // ordinal 1183 is made unconditional (upstream commit 3049f04; JRPC2 does the same).
 // Only patched when the expected instruction is there.
@@ -2180,6 +2645,23 @@ bool InitDriver(bool resetUsb) {
 #endif
 	DbgPrint("EINTIM: Hooks installed (skipped: \"%s\")\n", g_skipHooks);
 
+#if HIDDRIVER_WGC20
+	if (isKernel17150 && HookEnabled('w')) {
+		ApplyUsbdAuthPatch17150();
+		ApplyWgcLengthPatch17150();
+		ApplyWgcEndpointPatch17150();
+		// the hook sits on xam's bind callback, which HidAddDeviceHook also calls (our contexts pass through)
+		XamUserBindDeviceDetour = Detour((void*)XamUserBindDeviceCallback, (void*)XamUserBindDeviceHook);
+		XamUserBindDeviceDetour.Install();
+		LogReadback("XamUserBindDeviceCallback", (void*)XamUserBindDeviceCallback);
+	}
+#endif
+#if HIDDRIVER_BOOTSCAN
+	// 'v' (varredura) turns the boot scan off. It only resets nodes when there is no global reset.
+	if (isKernel17150 && HookEnabled('v'))
+		StartBootScan(HIDDRIVER_BOOTSCAN >= 2 && !resetUsb);
+#endif
+
 	if (!resetUsb) {
 		DbgPrint("EINTIM: Stage 2: USB reset skipped\n");
 		return true;
@@ -2670,7 +3152,7 @@ BOOL APIENTRY DllMain(HANDLE Handle, DWORD Reason, PVOID Reserved)
 		for (int i = 1, n = 0; stageText[0] && stageText[i] && n < (int)sizeof(g_skipHooks) - 1; i++)
 			if (stageText[i] >= 'a' && stageText[i] <= 'z')
 				g_skipHooks[n++] = stageText[i];
-		DbgPrint("EINTIM: HELLO from xbox 360 HID controller driver version 0.5 (port 17150), kernel %d, stage %d, skip \"%s\", log root %s\n",
+		DbgPrint("EINTIM: HELLO from xbox 360 HID controller driver version 0.7 (port 17150), kernel %d, stage %d, skip \"%s\", log root %s\n",
 			XboxKrnlVersion->Build, g_stage, g_skipHooks, g_logRoot ? g_logRoot : "(none)");
 
 		char guard[64];

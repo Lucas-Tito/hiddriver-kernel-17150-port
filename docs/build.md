@@ -6,9 +6,9 @@ uma chave de compilação.
 
 | Comando | Saída | Para quê |
 |---|---|---|
-| `./tools/build.sh` | `build/uso/bin/hiddriver.xex` | **uso**: como o original, sem log nem notificação |
+| `./tools/build.sh` | `build/uso/bin/hiddriver.xex` | **uso**: sem log nem notificação |
 | `./tools/build.sh DIAG=1` | `build/diag/bin/hiddriver.xex` | **diagnóstico**: log no HD, batimento, notificação, arquivo de etapa |
-| `./tools/build.sh STAGE=2` | `build/uso/bin/hiddriver.xex` | uso, sem reiniciar o USB (ver abaixo) |
+| `./tools/build.sh STAGE=3` | `build/uso/bin/hiddriver.xex` | uso, com o reinício geral do USB do original (derruba o Wi-Fi interno; ver abaixo) |
 | `./tools/build.sh INPUTD=0` | `build/uso-xam/bin/hiddriver.xex` | uso, com o caminho de input antigo, da v0.5 (ver abaixo) |
 
 Cada variante tem a sua pasta de objetos, então trocar de uma para a outra não mistura nada. Os
@@ -28,13 +28,37 @@ Faz só o que os controles precisam, como o upstream:
 O `DbgPrint` vira nada: o binário não tem mensagens de log, nem apelidos de disco, nem a thread de
 notificação, nem leitura do `hiddriver_etapa.txt`.
 
-### Etapa fixa (`STAGE`)
+### Etapa fixa (`STAGE`) e controles plugados no boot (`BOOTSCAN`)
 
-- `STAGE=3` (padrão): reinicia o USB ao carregar, como o original, e pega controles já plugados no
-  boot. Validada no 17150 em 02/10/2026 (`port/logs/teste_etapa3.txt`). Efeito colateral conhecido:
-  depois do reinício, um dispositivo interno (provavelmente o Wi-Fi) fica sem driver; ver a issue #2.
-- `STAGE=2`: só os ganchos, sem reiniciar o USB. **Os controles precisam ser plugados depois de o
-  console ligar**, porque os que já estão plugados no boot são detectados antes de o plugin carregar.
+- `STAGE=2` com `BOOTSCAN=2` (padrão desde a v0.7): sem o reinício geral do USB. Um segundo depois
+  de carregar, e por uns 12 s, o driver percorre as portas USB pelas funções do kernel (ordinais
+  758, 880, 881 e 886) e reinicia só a porta de um dispositivo que nenhum driver pegou. Um controle
+  plugado desde o boot é reconhecido de novo, como num replug, e o Wi-Fi interno, o receptor dos
+  controles sem fio e o pendrive nunca são tocados. A ideia vem do fork `lucasmaraia/hidforge360`.
+  A regra do 17150, lida em cópias da memória (`port/logs/teste_varredura3.txt`), aceita uma porta
+  sem dono que seja:
+  - de uma interface só, sem driver; ou
+  - de várias interfaces sem nenhuma interface registrada (o EasySMX no boot); ou
+  - de várias interfaces só com interfaces do driver HID padrão (o receptor do 8BitDo 3C, cuja
+    interface de teclado o console pega antes de o plugin carregar).
+  Validado em 20/12/2026 (`port/logs/teste_reset_porta1.txt`, `teste_clones2.txt`).
+- `BOOTSCAN=1`: só lê e registra as portas no log (útil no diagnóstico).
+- `STAGE=3`: o reinício geral do USB do original. Ele roda de novo a `UsbdDriverEntry`, que esvazia
+  a lista dinâmica de drivers, e o Wi-Fi interno (registrado ali pelo `nomni.xex`) fica sem driver;
+  ver a issue #2.
+
+### Controles XInput de terceiros (`WGC20`)
+
+Com `WGC20=1` (padrão), no 17150, o driver aplica no driver de controles com fio do kernel:
+
+- **autenticação** (ordinal 745 responde sempre "sim"), a mesma do UsbdSecPatch, que deixa de ser
+  necessário;
+- o **segundo patch do UsbdSecPatch** (a checagem de endpoint no `WgcAddDevice`), que a versão
+  pública não aplica no 17150;
+- **relatórios com mais de 20 bytes** (PR #123 do upstream), para controles como os Flydigi;
+- **identidade única para clones**: o 8BitDo 2C e o 3C mandam o mesmo número de série, e o xam
+  achava que o segundo era o primeiro voltando. Um gancho no `XamUserBindDeviceCallback` troca a
+  identidade só quando outro controle com fio conectado já a usa, pela menor variação livre.
 
 ### Caminho do input (`INPUTD`)
 

@@ -1,0 +1,383 @@
+EINTIM: mapper thread loops=1938 phase=4
+EINTIM: alive t=240 write=243 read=242 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=45686 set=4 caps=45484 reports=20329
+EINTIM: mapper thread loops=1988 phase=4
+EINTIM: alive t=245 write=245 read=244 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=46890 set=4 caps=46684 reports=20954
+EINTIM: mapper thread loops=2037 phase=4
+EINTIM: alive t=250 write=247 read=246 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=48094 set=4 caps=47882 reports=21580
+EINTIM: mapper thread loops=2087 phase=4
+EINTIM: alive t=255 write=249 read=248 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=49296 set=4 caps=49080 reports=22205
+EINTIM: mapper thread loops=2137 phase=4
+EINTIM: alive t=260 write=251 read=250 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=50500 set=4 caps=50280 reports=22831
+EINTIM: mapper thread loops=2186 phase=4
+EINTIM: alive t=265 write=253 read=252 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=51706 set=4 caps=51480 reports=23456
+EINTIM: mapper thread loops=2236 phase=4
+EINTIM: alive t=270 write=255 read=254 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=52910 set=4 caps=52680 reports=24081
+EINTIM: mapper thread loops=2286 phase=4
+EINTIM: alive t=275 write=257 read=256 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=54116 set=4 caps=53880 reports=24707
+EINTIM: mapper thread loops=2335 phase=4
+EINTIM: alive t=280 write=259 read=258 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=55320 set=4 caps=55080 reports=25332
+EINTIM: mapper thread loops=2385 phase=4
+EINTIM: alive t=285 write=261 read=260 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=56526 set=4 caps=56280 reports=25958
+EINTIM: mapper thread loops=2435 phase=4
+EINTIM: alive t=290 write=263 read=262 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=57730 set=4 caps=57480 reports=26583
+EINTIM: mapper thread loops=2484 phase=4
+EINTIM: alive t=295 write=265 read=264 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=58936 set=4 caps=58680 reports=27208
+EINTIM: mapper thread loops=2534 phase=4
+EINTIM: alive t=300 write=267 read=266 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=60140 set=4 caps=59880 reports=27834
+EINTIM: mapper thread loops=2584 phase=4
+EINTIM: alive t=305 write=269 read=268 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=61344 set=4 caps=61078 reports=28460
+EINTIM: mapper thread loops=2633 phase=4
+EINTIM: alive t=310 write=271 read=270 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=62550 set=4 caps=62280 reports=29085
+EINTIM: mapper thread loops=2683 phase=4
+EINTIM: alive t=315 write=273 read=272 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=63752 set=4 caps=63476 reports=29711
+EINTIM: mapper thread loops=2732 phase=4
+EINTIM: alive t=320 write=275 read=274 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=64956 set=4 caps=64676 reports=30336
+EINTIM: mapper thread loops=2782 phase=4
+EINTIM: alive t=325 write=277 read=276 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=66162 set=4 caps=65876 reports=30962
+EINTIM: mapper thread loops=2832 phase=4
+EINTIM: alive t=330 write=279 read=278 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=67366 set=4 caps=67076 reports=31587
+EINTIM: mapper thread loops=2881 phase=4
+EINTIM: alive t=335 write=281 read=280 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=68572 set=4 caps=68276 reports=32212
+EINTIM: mapper thread loops=2931 phase=4
+EINTIM: alive t=340 write=283 read=282 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=69776 set=4 caps=69476 reports=32837
+EINTIM: mapper thread loops=2981 phase=4
+EINTIM: alive t=345 write=285 read=284 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=70982 set=4 caps=70676 reports=33463
+EINTIM: mapper thread loops=3030 phase=4
+EINTIM: alive t=350 write=287 read=286 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=71635 set=4 caps=71982 reports=34089
+
+==== boot, log via hidlogh:\ ====
+EINTIM: HELLO from xbox 360 HID controller driver version 0.5 (port 17150), kernel 17150, stage 2, skip "", log root hidlogh:\
+EINTIM: notify patch: ordinal 1183 at 816A2450, +48 = 409A
+EINTIM: notify patch applied, readback 4800
+EINTIM: Running on retail kernel 17150
+EINTIM: check UsbdGetInterfaceDescriptor   800D9418 = 8943000B (esperado 8943000B) ok
+EINTIM: check XamUserBindDeviceCallback    816D83A8 = 7C8B2378 (esperado 7C8B2378) ok
+EINTIM: check UsbdPowerDownNotification    800D9EF8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbdDriverEntry              800D9C38 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbPhysicalPage (lis)        800D9C94 = 3F80801A (esperado 3F80801A) ok
+EINTIM: check UsbPhysicalPage (stw)        800D9C98 = 93FCC8D8 (esperado 93FCC8D8) ok
+EINTIM: check bugcheck 1                   800E1514 = 40820018 (esperado 40820018) ok
+EINTIM: check bugcheck 2                   800DE810 = 40820018 (esperado 40820018) ok
+EINTIM: check registro duplo 1             800D9E30 = 4BF8DC29 (esperado 4BF8DC29) ok
+EINTIM: check registro duplo 2             800D9E20 = 4BF97189 (esperado 4BF97189) ok
+EINTIM: check HidAddDevice                 800E5CD0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check HidRemoveDevice              800E5C90 = 81630000 (esperado 81630000) ok
+EINTIM: check XInputdReadState             800F7B88 = 546B0006 (esperado 546B0006) ok
+EINTIM: check XNotify tipo (cmplwi)        816AAA0C = 2B0A002F (esperado 2B0A002F) ok
+EINTIM: check XNotify tempo (li)           816AAA10 = 39402710 (esperado 39402710) ok
+EINTIM: readback XNotify tipo                 816AAA0C = 2B0A0050
+EINTIM: readback XNotify tempo                816AAA10 = 394005DC
+EINTIM: check UsbMatch (prologo)           800D7170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMatch (lbz class)         800D7190 = 8B7E0005 (esperado 8B7E0005) ok
+EINTIM: readback UsbMatch                     800D7170 = 3C0081F1
+EINTIM: hook on: USB match logger
+EINTIM: check UsbDeviceMatch (prologo)     800D70D8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDeviceMatch (hub)         800D7110 = 2B0A0009 (esperado 2B0A0009) ok
+EINTIM: readback UsbDeviceMatch               800D70D8 = 3C0081F1
+EINTIM: hook on: USB device match logger
+EINTIM: check UsbMsOsReply                 800D8148 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMsOsReply (node)          800D8154 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbMsOsReply                 800D8148 = 3C0081F1
+EINTIM: check UsbCompatReply               800D80A0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbCompatReply (node)        800D80AC = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbCompatReply               800D80A0 = 3C0081F1
+EINTIM: check UsbSetConfigDone             800D83F8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbSetConfigDone (node)      800D8404 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbSetConfigDone             800D83F8 = 3C0081F1
+EINTIM: check UsbConfigDescDone            800D8468 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbConfigDescDone (node)     800D8474 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbConfigDescDone            800D8468 = 3C0081F1
+EINTIM: check UsbSubmitRequest             800D9190 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbSubmitRequest (lbz)       800D9194 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbTimerCancel               800DA170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbTimerCancel (ld)          800DA180 = E9630010 (esperado E9630010) ok
+EINTIM: check UsbTimerArm                  800DA2B8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbTimerArm (stw)            800DA2C0 = 91630004 (esperado 91630004) ok
+EINTIM: 8BitDo string requests enabled
+EINTIM: check UsbDiscard                   800D7D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDiscard (retry flag)      800D7D20 = 897F027F (esperado 897F027F) ok
+EINTIM: readback UsbDiscard                   800D7D00 = 3C0081F1
+EINTIM: check UsbdAddDeviceComplete        800D78F0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: readback UsbdAddDeviceComplete        800D78F0 = 3C0081F1
+EINTIM: hook on: UsbdAddDeviceComplete logger
+EINTIM: hook on: HidAddDevice/HidRemoveDevice
+EINTIM: hook on: XInputdReadState
+EINTIM: hook on: XamInputSetState
+EINTIM: hook on: XamInputGetCapabilitiesEx
+EINTIM: readback HidAddDevice                 800E5CD0 = 3C0081F1
+EINTIM: readback HidRemoveDevice              800E5C90 = 3C0081F1
+EINTIM: readback XInputdReadState             800F7B88 = 3C0081F1
+EINTIM: Hooks installed (skipped: "")
+EINTIM: check WGC len (lwz r11,0x24)       800FA3E8 = 817F0024 (esperado 817F0024) ok
+EINTIM: check WGC len (lwz r29,0x1C)       800FA3EC = 83BF001C (esperado 83BF001C) ok
+EINTIM: check WGC len (cmplwi 0x14)        800FA3F0 = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: check WGC len (stb)                800FA3F4 = 995F0098 (esperado 995F0098) ok
+EINTIM: check WGC len (bne cr6)            800FA3F8 = 409A0164 (esperado 409A0164) ok
+EINTIM: check WGC len (lbz type)           800FA3FC = 897D0000 (esperado 897D0000) ok
+EINTIM: check WGC len (cmplwi 0)           800FA400 = 280B0000 (esperado 280B0000) ok
+EINTIM: check WGC len (lbz length)         800FA408 = 897D0001 (esperado 897D0001) ok
+EINTIM: check WGC len (cmplwi 0x14 b)      800FA40C = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: readback WGC len (blt cr6)            800FA3F8 = 41980164
+EINTIM: Stage 2: USB reset skipped
+EINTIM: boot scan: ordinal 886 KeCallAndWaitForDpcRoutine at 80071D00 (dump: 80071D00)
+EINTIM: check KeCallAndWaitForDpcRoutine   80071D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: boot scan: ordinal 880 UsbdGetRootHubDeviceNode at 800D9648 (dump: 800D9648)
+EINTIM: check UsbdGetRootHubDeviceNode     800D9648 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbdGetRootHubDeviceNode     800D964C = 546A103A (esperado 546A103A) ok
+EINTIM: boot scan: ordinal 881 UsbdGetPortDeviceNode at 800D94B0 (dump: 800D94B0)
+EINTIM: check UsbdGetPortDeviceNode        800D94B0 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbdGetPortDeviceNode        800D94B4 = 3D40801A (esperado 3D40801A) ok
+EINTIM: boot scan: ordinal 758 UsbdResetDevice at 800D9A70 (dump: 800D9A70)
+EINTIM: check UsbdResetDevice              800D9A70 = 38800001 (esperado 38800001) ok
+EINTIM: check UsbdResetDevice              800D9A74 = 4BFFFF34 (esperado 4BFFFF34) ok
+EINTIM: boot scan: start (read only)
+EINTIM: boot scan: root nodes E1EBF380 E1EBF980 E1EBF390 E1EBF9D0
+EINTIM: mem boot E1EBF300: 20003200 30003000 35002000 4D006900
+EINTIM: mem boot E1EBF310: 63007200 6F007300 6F006600 74002000
+EINTIM: mem boot E1EBF320: 43006F00 72007000 6F007200 61007400
+EINTIM: mem boot E1EBF330: 69006F00 6E002E00 20004100 6C006C00
+EINTIM: mem boot E1EBF340: 20007200 69006700 68007400 73002000
+EINTIM: mem boot E1EBF350: 72006500 73006500 72007600 65006400
+EINTIM: mem boot E1EBF360: 2E000000 00000000 00000000 00000000
+EINTIM: mem boot E1EBF370: 00000000 01030304 02000000 03000000
+EINTIM: mem boot E1EBF380: E1EBE5D4 00000000 00000000 FFFFFFFF
+EINTIM: mem boot E1EBF390: E1EBE3F4 00000000 02000000 FFFFFFFF
+EINTIM: mem boot E1EBF3A0: E1EBF3B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF3B0: E1EBF3C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF3C0: E1EBF3D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF3D0: E1EBF3E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF3E0: E1EBF3F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF3F0: E1EBF400 00000000 00000000 00000000
+EINTIM: mem boot E1EBF400: E1EBF410 00000000 00000000 00000000
+EINTIM: mem boot E1EBF410: E1EBF420 00000000 00000000 00000000
+EINTIM: mem boot E1EBF420: E1EBF430 00000000 00000000 00000000
+EINTIM: mem boot E1EBF430: E1EBF440 00000000 00000000 00000000
+EINTIM: mem boot E1EBF440: E1EBF450 00000000 00000000 00000000
+EINTIM: mem boot E1EBF450: E1EBF460 00000000 00000000 00000000
+EINTIM: mem boot E1EBF460: E1EBF470 00000000 00000000 00000000
+EINTIM: mem boot E1EBF470: E1EBF480 00000000 00000000 00000000
+EINTIM: mem boot E1EBF480: E1EBF490 00000000 00000000 00000000
+EINTIM: mem boot E1EBF490: E1EBF4A0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4A0: E1EBF4B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4B0: E1EBF4C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4C0: E1EBF4D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4D0: E1EBF4E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4E0: E1EBF4F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF4F0: E1EBF500 00000000 00000000 00000000
+EINTIM: mem boot E1EBF500: E1EBF510 00000000 00000000 00000000
+EINTIM: mem boot E1EBF510: E1EBF520 00000000 00000000 00000000
+EINTIM: mem boot E1EBF520: E1EBF530 00000000 00000000 00000000
+EINTIM: mem boot E1EBF530: E1EBF540 00000000 00000000 00000000
+EINTIM: mem boot E1EBF540: E1EBF550 00000000 00000000 00000000
+EINTIM: mem boot E1EBF550: E1EBF560 00000000 00000000 00000000
+EINTIM: mem boot E1EBF560: E1EBF570 00000000 00000000 00000000
+EINTIM: mem boot E1EBF570: E1EBF580 00000000 00000000 00000000
+EINTIM: mem boot E1EBF580: E1EBF590 00000000 00000000 00000000
+EINTIM: mem boot E1EBF590: E1EBF5A0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5A0: E1EBF5B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5B0: E1EBF5C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5C0: E1EBF5D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5D0: E1EBF5E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5E0: E1EBF5F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF5F0: E1EBF600 00000000 00000000 00000000
+EINTIM: mem boot E1EBF600: E1EBF610 00000000 00000000 00000000
+EINTIM: mem boot E1EBF610: E1EBF620 00000000 00000000 00000000
+EINTIM: mem boot E1EBF620: E1EBF630 00000000 00000000 00000000
+EINTIM: mem boot E1EBF630: E1EBF640 00000000 00000000 00000000
+EINTIM: mem boot E1EBF640: E1EBF650 00000000 00000000 00000000
+EINTIM: mem boot E1EBF650: E1EBF660 00000000 00000000 00000000
+EINTIM: mem boot E1EBF660: E1EBF670 00000000 00000000 00000000
+EINTIM: mem boot E1EBF670: E1EBF680 00000000 00000000 00000000
+EINTIM: mem boot E1EBF680: E1EBF690 00000000 00000000 00000000
+EINTIM: mem boot E1EBF690: E1EBF6A0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6A0: E1EBF6B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6B0: E1EBF6C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6C0: E1EBF6D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6D0: E1EBF6E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6E0: E1EBF6F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF6F0: E1EBF700 00000000 00000000 00000000
+EINTIM: mem boot E1EBF700: E1EBF710 00000000 00000000 00000000
+EINTIM: mem boot E1EBF710: E1EBF720 00000000 00000000 00000000
+EINTIM: mem boot E1EBF720: E1EBF730 00000000 00000000 00000000
+EINTIM: mem boot E1EBF730: E1EBF740 00000000 00000000 00000000
+EINTIM: mem boot E1EBF740: E1EBF750 00000000 00000000 00000000
+EINTIM: mem boot E1EBF750: E1EBF760 00000000 00000000 00000000
+EINTIM: mem boot E1EBF760: E1EBF770 00000000 00000000 00000000
+EINTIM: mem boot E1EBF770: E1EBF780 00000000 00000000 00000000
+EINTIM: mem boot E1EBF780: E1EBF790 00000000 00000000 00000000
+EINTIM: mem boot E1EBF790: E1EBF7A0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7A0: E1EBF7B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7B0: E1EBF7C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7C0: E1EBF7D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7D0: E1EBF7E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7E0: E1EBF7F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF7F0: E1EBF800 00000000 00000000 00000000
+EINTIM: mem boot E1EBF800: E1EBF810 00000000 00000000 00000000
+EINTIM: mem boot E1EBF810: E1EBF820 00000000 00000000 00000000
+EINTIM: mem boot E1EBF820: E1EBF830 00000000 00000000 00000000
+EINTIM: mem boot E1EBF830: E1EBF840 00000000 00000000 00000000
+EINTIM: mem boot E1EBF840: E1EBF850 00000000 00000000 00000000
+EINTIM: mem boot E1EBF850: E1EBF860 00000000 00000000 00000000
+EINTIM: mem boot E1EBF860: E1EBF870 00000000 00000000 00000000
+EINTIM: mem boot E1EBF870: E1EBF880 00000000 00000000 00000000
+EINTIM: mem boot E1EBF880: E1EBF890 00000000 00000000 00000000
+EINTIM: mem boot E1EBF890: E1EBF8A0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8A0: E1EBF8B0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8B0: E1EBF8C0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8C0: E1EBF8D0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8D0: E1EBF8E0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8E0: E1EBF8F0 00000000 00000000 00000000
+EINTIM: mem boot E1EBF8F0: E1EBF900 00000000 00000000 00000000
+EINTIM: mem boot E1EBF900: E1EBF910 00000000 00000000 00000000
+EINTIM: mem boot E1EBF910: E1EBF920 00000000 00000000 00000000
+EINTIM: mem boot E1EBF920: E1EBF930 00000000 00000000 00000000
+EINTIM: mem boot E1EBF930: E1EBF940 00000000 00000000 00000000
+EINTIM: mem boot E1EBF940: E1EBF950 00000000 00000000 00000000
+EINTIM: mem boot E1EBF950: E1EBF960 00000000 00000000 00000000
+EINTIM: mem boot E1EBF960: E1EBF970 00000000 00000000 00000000
+EINTIM: mem boot E1EBF970: 00000000 00000000 00000000 00000000
+EINTIM: mem boot E1EBF980: E1EBE6AC 00000000 01000000 FFFF02FF
+EINTIM: mem boot E1EBF990: 00000000 00000000 1340011B 000509FF
+EINTIM: mem boot E1EBF9A0: 3A12D788 910CBC24 4D40020C FF00FFFF
+EINTIM: mem boot E1EBF9B0: 00000000 00000000 0B40031B FF05FF04
+EINTIM: mem boot E1EBF9C0: 00000000 00000000 0308041B FF051001
+EINTIM: mem boot E1EBF9D0: E1EBE4E4 00000000 03000000 FFFF03FF
+EINTIM: mem boot E1EBF9E0: 801794D0 80162934 0308041D FF04FFFF
+EINTIM: mem boot E1EBF9F0: 8019E700 801625D0 1340011D FF01FFFF
+EINTIM: mem boot E1EBFA00: 8017A048 80162960 1340011D FF01FF07
+EINTIM: mem boot E1EBFA10: 8019DD40 801626C8 1340011D FF01FF08
+EINTIM: mem boot E1EBFA20: 80177894 80162578 0308041D FF04FF06
+EINTIM: mem boot E1EBFA30: 80178F30 80162934 0308041D FF04FF0A
+EINTIM: mem boot E1EBFA40: 80177420 80162578 0308041D FF04FF0B
+EINTIM: mem boot E1EBFA50: 80178990 80162934 0308041D FF04FF0C
+EINTIM: mem boot E1EBFA60: 80176FAC 80162578 0308041D FF04FF0D
+EINTIM: mem boot E1EBFA70: 801783F0 80162934 0308041D FF04FF0E
+EINTIM: mem boot E1EBFA80: 80176B38 80162578 0308041D FF04FF0F
+EINTIM: mem boot E1EBFA90: E1EBFAA0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAA0: E1EBFAB0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAB0: E1EBFAC0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAC0: E1EBFAD0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAD0: E1EBFAE0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAE0: E1EBFAF0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFAF0: E1EBFB00 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB00: E1EBFB10 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB10: E1EBFB20 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB20: E1EBFB30 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB30: E1EBFB40 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB40: E1EBFB50 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB50: E1EBFB60 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB60: E1EBFB70 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB70: E1EBFB80 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB80: E1EBFB90 00000000 00000000 00000000
+EINTIM: mem boot E1EBFB90: E1EBFBA0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFBA0: E1EBFBB0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFBB0: E1EBFBC0 00000000 00000000 00000000
+EINTIM: mem boot E1EBFBC0: E1EBFBD0 00000000 00000000 00000000
+EINTIM: mem boot: 141 linha(s), base E1EBF300
+EINTIM: boot pass 0 c1 p3 node E1EBF9A0: 3A12D788 owner 910CBC24 4D40020C FF00FFFF flags 4D type 0C VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p0 node E1EBF9C0: 00000000 owner 00000000 0308041B FF051001 flags 03 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p2 node E1EBF9B0: 00000000 owner 00000000 0B40031B FF05FF04 flags 0B type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p4 node E1EBF990: 00000000 owner 00000000 1340011B 000509FF flags 13 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: GetCapabilitiesEx user 0 -> status 0
+EINTIM: first call: XamInputSetState
+EINTIM: GetCapabilitiesEx user 1 -> status 48F
+EINTIM: GetCapabilitiesEx user 2 -> status 48F
+EINTIM: GetCapabilitiesEx user 3 -> status 48F
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=19 write=238 read=237 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16 set=4 caps=4 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=24 write=240 read=239 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=426 set=4 caps=412 reports=0
+EINTIM: boot scan: done, 0 reset(s)
+EINTIM: notify: calling XNotifyQueueUI "hiddriver: etapa 2 ativa (ganchos, sem reset USB)"
+EINTIM: notify: XNotifyQueueUI returned
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=29 write=245 read=242 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=764 set=4 caps=748 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=34 write=247 read=246 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1367 set=4 caps=1348 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=39 write=249 read=248 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1969 set=4 caps=1948 reports=0
+EINTIM: mapper: boot delay over
+EINTIM: mapper thread loops=1 phase=4
+EINTIM: alive t=44 write=252 read=251 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=2572 set=4 caps=2548 reports=0
+EINTIM: mem depois E1EBF9B0: E1EBFA90 00000000 8B40039B FFFFFFFF
+EINTIM: mem depois E1EBF9D0: E1EBE4E4 00000000 03000000 FFFF04FF
+EINTIM: mem depois: 2 linha(s), base E1EBF300
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 045E PID 028E status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 045E PID 028E config 1 status 00000000 after 0 ms
+EINTIM: HID init: no 03/00/00 interface with a HID descriptor (first: 04 FF 21), skipping
+EINTIM: USB match: VID 045E PID 028E if 0 class FF/5D/01 -> 801626C8 XInput (FF/5D)
+EINTIM: USB add complete: handle E1EBF9B0 status C0051012 (rejeitado) VID 045E PID 028E
+EINTIM: mem depois E1EBF9B0: 00000000 00000000 0B40031C FF05FF04
+EINTIM: mem depois E1EBF9D0: E1EBE4E4 00000000 03000000 FFFF03FF
+EINTIM: mem depois: 2 linha(s), base E1EBF300
+EINTIM: mapper thread loops=51 phase=4
+EINTIM: alive t=49 write=266 read=265 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=3174 set=4 caps=3148 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 2345 PID E037 status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 2345 PID E037 config 1 status 00000000 after 0 ms
+EINTIM: USB match: VID 2345 PID E037 if 0 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFAA0
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF165
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF177
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 0 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: Hardcoded layout: EasySMX X05 (DInput) (interface 0)
+EINTIM: Controller detected. Initialising custom handler.
+Assigning controller to index 0
+EINTIM: Registered virtual controller inside XAM with index: 1.
+EINTIM: first interrupt transfer queued: ABBC10 (endpoint 81, packet 32)
+EINTIM: USB match: VID 2345 PID E037 if 1 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFA90
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF185
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF197
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 1 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: EasySMX X05 (DInput): interface 1 is not the gamepad one, passing it on
+EINTIM: No report descriptor read for this interface, passing it on
+EINTIM: Unrelated USB Device. Calling original...
+EINTIM: USB add complete: handle E1EBFA90 status C0000001 (rejeitado) VID 2345 PID E037
+EINTIM: first call: XInputdReadState (our context)
+EINTIM: report 1 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 1 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 2 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 2 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: mem depois E1EBF9B0: 00000000 00000000 0B40031B FF051204
+EINTIM: mem depois E1EBFA90: E1EBFAB0 80162254 0B40031D FFFFFFFF
+EINTIM: mem depois E1EBFAA0: 781D7A60 80162254 0B40031D FF03FFFF
+EINTIM: mem depois: 3 linha(s), base E1EBF300
+EINTIM: report 3 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 3 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 4 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 4 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 5 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 5 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 6 from EasySMX X05 (DInput): status 0 bytes 07 FF 80 81 77 08 00 00 00 00
+EINTIM: report 6 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 7 from EasySMX X05 (DInput): status 0 bytes 07 F0 80 81 77 08 00 00 00 00
+EINTIM: report 7 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 8 from EasySMX X05 (DInput): status 0 bytes 07 DD 80 81 77 08 00 00 00 00
+EINTIM: report 8 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: mapper thread loops=100 phase=4
+EINTIM: alive t=54 write=319 read=318 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=3882 set=4 caps=3852 reports=92
+EINTIM: mapper thread loops=150 phase=4
+EINTIM: alive t=59 write=321 read=320 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=5086 set=4 caps=5052 reports=718
+EINTIM: mapper thread loops=200 phase=4
+EINTIM: alive t=64 write=323 read=322 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=6292 set=4 caps=6252 reports=1343
+EINTIM: mapper thread loops=249 phase=4
+EINTIM: alive t=69 write=325 read=324 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=7492 set=4 caps=7448 reports=1968
+EINTIM: mapper thread loops=299 phase=4
+EINTIM: alive t=74 write=327 read=326 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=8698 set=4 caps=8648 reports=2594
+EINTIM: mapper thread loops=349 phase=4
+EINTIM: UI healthy for 60 s, boot guard removed
+EINTIM: alive t=79 write=330 read=328 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=9902 set=4 caps=9848 reports=3219
+EINTIM: mapper thread loops=398 phase=4
+EINTIM: alive t=84 write=332 read=331 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=11108 set=4 caps=11048 reports=3845
+EINTIM: mapper thread loops=448 phase=4
+EINTIM: alive t=90 write=334 read=333 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=12312 set=4 caps=12248 reports=4470

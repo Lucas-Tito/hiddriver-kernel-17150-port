@@ -1,0 +1,772 @@
+EINTIM: mapper thread loops=1293 phase=4
+EINTIM: alive t=174 write=162 read=161 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=10257 set=12 caps=18529 reports=0
+EINTIM: mapper thread loops=1343 phase=4
+EINTIM: alive t=179 write=164 read=163 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=10860 set=12 caps=19129 reports=0
+EINTIM: mapper thread loops=1393 phase=4
+EINTIM: alive t=184 write=166 read=165 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=11462 set=12 caps=19729 reports=0
+EINTIM: mapper thread loops=1442 phase=4
+EINTIM: alive t=189 write=168 read=167 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=12064 set=12 caps=20329 reports=0
+EINTIM: mapper thread loops=1492 phase=4
+EINTIM: alive t=194 write=170 read=169 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=12667 set=12 caps=20929 reports=0
+EINTIM: mapper thread loops=1542 phase=4
+EINTIM: alive t=199 write=172 read=171 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=13269 set=12 caps=21529 reports=0
+EINTIM: mapper thread loops=1591 phase=4
+EINTIM: alive t=204 write=174 read=173 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=13872 set=12 caps=22129 reports=0
+EINTIM: mapper thread loops=1641 phase=4
+EINTIM: alive t=209 write=176 read=175 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=14474 set=12 caps=22729 reports=0
+EINTIM: mapper thread loops=1691 phase=4
+EINTIM: alive t=214 write=178 read=177 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=15077 set=12 caps=23329 reports=0
+EINTIM: mapper thread loops=1740 phase=4
+EINTIM: alive t=219 write=180 read=179 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=15679 set=12 caps=23929 reports=0
+EINTIM: mapper thread loops=1790 phase=4
+EINTIM: alive t=224 write=182 read=181 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16282 set=12 caps=24529 reports=0
+EINTIM: mapper thread loops=1840 phase=4
+EINTIM: alive t=229 write=184 read=183 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16884 set=12 caps=25129 reports=0
+EINTIM: mapper thread loops=1889 phase=4
+EINTIM: alive t=234 write=186 read=185 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=17487 set=12 caps=25729 reports=0
+EINTIM: mapper thread loops=1939 phase=4
+EINTIM: alive t=239 write=188 read=187 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=18089 set=12 caps=26329 reports=0
+EINTIM: mapper thread loops=1989 phase=4
+EINTIM: alive t=244 write=190 read=189 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=18692 set=12 caps=26929 reports=0
+EINTIM: mapper thread loops=2038 phase=4
+EINTIM: alive t=249 write=192 read=191 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=19294 set=12 caps=27529 reports=0
+EINTIM: mapper thread loops=2088 phase=4
+EINTIM: alive t=254 write=194 read=193 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=19897 set=12 caps=28129 reports=0
+EINTIM: mapper thread loops=2138 phase=4
+EINTIM: alive t=259 write=196 read=195 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=20499 set=12 caps=28729 reports=0
+EINTIM: mapper thread loops=2187 phase=4
+EINTIM: alive t=264 write=198 read=197 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=21102 set=12 caps=29329 reports=0
+EINTIM: mapper thread loops=2237 phase=4
+EINTIM: alive t=269 write=200 read=199 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=21704 set=12 caps=29929 reports=0
+EINTIM: mapper thread loops=2287 phase=4
+EINTIM: alive t=274 write=202 read=201 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=22307 set=12 caps=30529 reports=0
+EINTIM: mapper thread loops=2336 phase=4
+EINTIM: alive t=279 write=204 read=203 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=22909 set=12 caps=31129 reports=0
+EINTIM: mapper thread loops=2386 phase=4
+EINTIM: alive t=284 write=206 read=205 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=23512 set=12 caps=31729 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 045E PID 028E status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 045E PID 028E config 1 status 00000000 after 0 ms
+EINTIM: HID init: no 03/00/00 interface with a HID descriptor (first: 04 FF 21), skipping
+EINTIM: USB match: VID 045E PID 028E if 0 class FF/5D/01 -> 801626C8 XInput (FF/5D)
+EINTIM: USB add complete: handle E1EBFA80 status C0051012 (rejeitado) VID 045E PID 028E
+EINTIM: mapper thread loops=2436 phase=4
+EINTIM: alive t=289 write=214 read=213 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=24114 set=12 caps=32329 reports=0
+EINTIM: mapper thread loops=2485 phase=4
+EINTIM: alive t=294 write=216 read=215 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=24717 set=12 caps=32929 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 2345 PID E037 status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 2345 PID E037 config 1 status 00000000 after 0 ms
+EINTIM: USB match: VID 2345 PID E037 if 0 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFAA0
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF165
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF177
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 0 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: Hardcoded layout: EasySMX X05 (DInput) (interface 0)
+EINTIM: Controller detected. Initialising custom handler.
+Assigning controller to index 0
+EINTIM: Registered virtual controller inside XAM with index: 1.
+EINTIM: first interrupt transfer queued: ABBC10 (endpoint 81, packet 32)
+EINTIM: USB match: VID 2345 PID E037 if 1 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFA90
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF185
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF197
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 1 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: EasySMX X05 (DInput): interface 1 is not the gamepad one, passing it on
+EINTIM: No report descriptor read for this interface, passing it on
+EINTIM: Unrelated USB Device. Calling original...
+EINTIM: USB add complete: handle E1EBFA90 status C0000001 (rejeitado) VID 2345 PID E037
+EINTIM: first call: XInputdReadState (our context)
+EINTIM: report 1 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 1 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 2 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 2 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 3 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 3 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 4 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 4 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 5 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 5 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 6 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 6 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 7 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 7 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 8 from EasySMX X05 (DInput): status 0 bytes 07 85 78 83 77 08 00 00 00 00
+EINTIM: report 8 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: mapper thread loops=2535 phase=4
+EINTIM: alive t=299 write=265 read=264 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=25558 set=12 caps=33767 reports=233
+EINTIM: mapper thread loops=2585 phase=4
+EINTIM: alive t=304 write=267 read=266 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=26023 set=12 caps=35133 reports=858
+
+==== boot, log via hidlogh:\ ====
+EINTIM: HELLO from xbox 360 HID controller driver version 0.5 (port 17150), kernel 17150, stage 2, skip "", log root hidlogh:\
+EINTIM: notify patch: ordinal 1183 at 816A2450, +48 = 409A
+EINTIM: notify patch applied, readback 4800
+EINTIM: Running on retail kernel 17150
+EINTIM: check UsbdGetInterfaceDescriptor   800D9418 = 8943000B (esperado 8943000B) ok
+EINTIM: check XamUserBindDeviceCallback    816D83A8 = 7C8B2378 (esperado 7C8B2378) ok
+EINTIM: check UsbdPowerDownNotification    800D9EF8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbdDriverEntry              800D9C38 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbPhysicalPage (lis)        800D9C94 = 3F80801A (esperado 3F80801A) ok
+EINTIM: check UsbPhysicalPage (stw)        800D9C98 = 93FCC8D8 (esperado 93FCC8D8) ok
+EINTIM: check bugcheck 1                   800E1514 = 40820018 (esperado 40820018) ok
+EINTIM: check bugcheck 2                   800DE810 = 40820018 (esperado 40820018) ok
+EINTIM: check registro duplo 1             800D9E30 = 4BF8DC29 (esperado 4BF8DC29) ok
+EINTIM: check registro duplo 2             800D9E20 = 4BF97189 (esperado 4BF97189) ok
+EINTIM: check HidAddDevice                 800E5CD0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check HidRemoveDevice              800E5C90 = 81630000 (esperado 81630000) ok
+EINTIM: check XInputdReadState             800F7B88 = 546B0006 (esperado 546B0006) ok
+EINTIM: check XNotify tipo (cmplwi)        816AAA0C = 2B0A002F (esperado 2B0A002F) ok
+EINTIM: check XNotify tempo (li)           816AAA10 = 39402710 (esperado 39402710) ok
+EINTIM: readback XNotify tipo                 816AAA0C = 2B0A0050
+EINTIM: readback XNotify tempo                816AAA10 = 394005DC
+EINTIM: check UsbMatch (prologo)           800D7170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMatch (lbz class)         800D7190 = 8B7E0005 (esperado 8B7E0005) ok
+EINTIM: readback UsbMatch                     800D7170 = 3C0081F1
+EINTIM: hook on: USB match logger
+EINTIM: check UsbDeviceMatch (prologo)     800D70D8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDeviceMatch (hub)         800D7110 = 2B0A0009 (esperado 2B0A0009) ok
+EINTIM: readback UsbDeviceMatch               800D70D8 = 3C0081F1
+EINTIM: hook on: USB device match logger
+EINTIM: check UsbMsOsReply                 800D8148 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMsOsReply (node)          800D8154 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbMsOsReply                 800D8148 = 3C0081F1
+EINTIM: check UsbCompatReply               800D80A0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbCompatReply (node)        800D80AC = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbCompatReply               800D80A0 = 3C0081F1
+EINTIM: check UsbSetConfigDone             800D83F8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbSetConfigDone (node)      800D8404 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbSetConfigDone             800D83F8 = 3C0081F1
+EINTIM: check UsbConfigDescDone            800D8468 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbConfigDescDone (node)     800D8474 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbConfigDescDone            800D8468 = 3C0081F1
+EINTIM: check UsbSubmitRequest             800D9190 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbSubmitRequest (lbz)       800D9194 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbTimerCancel               800DA170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbTimerCancel (ld)          800DA180 = E9630010 (esperado E9630010) ok
+EINTIM: check UsbTimerArm                  800DA2B8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbTimerArm (stw)            800DA2C0 = 91630004 (esperado 91630004) ok
+EINTIM: 8BitDo string requests enabled
+EINTIM: check UsbDiscard                   800D7D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDiscard (retry flag)      800D7D20 = 897F027F (esperado 897F027F) ok
+EINTIM: readback UsbDiscard                   800D7D00 = 3C0081F1
+EINTIM: check UsbdAddDeviceComplete        800D78F0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: readback UsbdAddDeviceComplete        800D78F0 = 3C0081F1
+EINTIM: hook on: UsbdAddDeviceComplete logger
+EINTIM: hook on: HidAddDevice/HidRemoveDevice
+EINTIM: hook on: XInputdReadState
+EINTIM: hook on: XamInputSetState
+EINTIM: hook on: XamInputGetCapabilitiesEx
+EINTIM: readback HidAddDevice                 800E5CD0 = 3C0081F1
+EINTIM: readback HidRemoveDevice              800E5C90 = 3C0081F1
+EINTIM: readback XInputdReadState             800F7B88 = 3C0081F1
+EINTIM: Hooks installed (skipped: "")
+EINTIM: check WGC len (lwz r11,0x24)       800FA3E8 = 817F0024 (esperado 817F0024) ok
+EINTIM: check WGC len (lwz r29,0x1C)       800FA3EC = 83BF001C (esperado 83BF001C) ok
+EINTIM: check WGC len (cmplwi 0x14)        800FA3F0 = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: check WGC len (stb)                800FA3F4 = 995F0098 (esperado 995F0098) ok
+EINTIM: check WGC len (bne cr6)            800FA3F8 = 409A0164 (esperado 409A0164) ok
+EINTIM: check WGC len (lbz type)           800FA3FC = 897D0000 (esperado 897D0000) ok
+EINTIM: check WGC len (cmplwi 0)           800FA400 = 280B0000 (esperado 280B0000) ok
+EINTIM: check WGC len (lbz length)         800FA408 = 897D0001 (esperado 897D0001) ok
+EINTIM: check WGC len (cmplwi 0x14 b)      800FA40C = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: readback WGC len (blt cr6)            800FA3F8 = 41980164
+EINTIM: Stage 2: USB reset skipped
+EINTIM: boot scan: ordinal 886 KeCallAndWaitForDpcRoutine at 80071D00 (dump: 80071D00)
+EINTIM: check KeCallAndWaitForDpcRoutine   80071D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: boot scan: ordinal 880 UsbdGetRootHubDeviceNode at 800D9648 (dump: 800D9648)
+EINTIM: check UsbdGetRootHubDeviceNode     800D9648 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbdGetRootHubDeviceNode     800D964C = 546A103A (esperado 546A103A) ok
+EINTIM: boot scan: ordinal 881 UsbdGetPortDeviceNode at 800D94B0 (dump: 800D94B0)
+EINTIM: check UsbdGetPortDeviceNode        800D94B0 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbdGetPortDeviceNode        800D94B4 = 3D40801A (esperado 3D40801A) ok
+EINTIM: boot scan: ordinal 758 UsbdResetDevice at 800D9A70 (dump: 800D9A70)
+EINTIM: check UsbdResetDevice              800D9A70 = 38800001 (esperado 38800001) ok
+EINTIM: check UsbdResetDevice              800D9A74 = 4BFFFF34 (esperado 4BFFFF34) ok
+EINTIM: boot scan: start (read only)
+EINTIM: boot scan: root nodes E1EBF380 E1EBF980 E1EBF390 E1EBF9D0
+EINTIM: boot pass 0 c1 p3 node E1EBF9A0: 3A12D6A8 owner 910CBC24 4D40020C FF00FFFF flags 4D type 0C VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p0 node E1EBF9C0: 00000000 owner 00000000 0308041B FF051001 flags 03 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p2 node E1EBF9B0: 00000000 owner 00000000 0B40031B FF05FF04 flags 0B type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p4 node E1EBF990: 00000000 owner 00000000 1340011B 000509FF flags 13 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: GetCapabilitiesEx user 0 -> status 0
+EINTIM: first call: XamInputSetState
+EINTIM: GetCapabilitiesEx user 1 -> status 48F
+EINTIM: GetCapabilitiesEx user 2 -> status 48F
+EINTIM: GetCapabilitiesEx user 3 -> status 48F
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=19 write=96 read=95 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16 set=4 caps=4 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=24 write=98 read=97 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=456 set=4 caps=442 reports=0
+EINTIM: boot scan: done, 0 reset(s)
+EINTIM: notify: calling XNotifyQueueUI "hiddriver: etapa 2 ativa (ganchos, sem reset USB)"
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=29 write=102 read=100 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=794 set=4 caps=778 reports=0
+EINTIM: notify: XNotifyQueueUI returned
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=34 write=105 read=104 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1397 set=4 caps=1378 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=40 write=107 read=106 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1999 set=4 caps=1978 reports=0
+EINTIM: mapper: boot delay over
+EINTIM: mapper thread loops=1 phase=4
+EINTIM: alive t=45 write=110 read=109 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=2602 set=4 caps=2578 reports=0
+EINTIM: mapper thread loops=51 phase=4
+EINTIM: alive t=50 write=112 read=111 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=3204 set=4 caps=3178 reports=0
+EINTIM: mapper thread loops=100 phase=4
+EINTIM: alive t=55 write=114 read=113 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=3807 set=4 caps=3778 reports=0
+EINTIM: mapper thread loops=150 phase=4
+EINTIM: alive t=60 write=116 read=115 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=4409 set=4 caps=4378 reports=0
+EINTIM: mapper thread loops=200 phase=4
+EINTIM: alive t=65 write=118 read=117 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=5011 set=4 caps=4977 reports=0
+EINTIM: mapper thread loops=249 phase=4
+EINTIM: alive t=70 write=120 read=119 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=5614 set=4 caps=5578 reports=0
+EINTIM: mapper thread loops=299 phase=4
+EINTIM: alive t=75 write=122 read=121 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=6217 set=4 caps=6178 reports=0
+EINTIM: mapper thread loops=349 phase=4
+EINTIM: UI healthy for 60 s, boot guard removed
+EINTIM: alive t=80 write=125 read=123 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=6819 set=4 caps=6778 reports=0
+EINTIM: mapper thread loops=398 phase=4
+EINTIM: alive t=85 write=127 read=126 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=7420 set=4 caps=7376 reports=0
+EINTIM: mapper thread loops=448 phase=4
+EINTIM: alive t=90 write=129 read=128 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=8022 set=4 caps=7976 reports=0
+EINTIM: mapper thread loops=497 phase=4
+EINTIM: alive t=95 write=131 read=130 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=8625 set=4 caps=8576 reports=0
+EINTIM: mapper thread loops=547 phase=4
+EINTIM: alive t=100 write=133 read=132 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=9227 set=4 caps=9176 reports=0
+EINTIM: mapper thread loops=597 phase=4
+EINTIM: alive t=105 write=135 read=134 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=9830 set=4 caps=9776 reports=0
+EINTIM: mapper thread loops=646 phase=4
+EINTIM: alive t=110 write=137 read=136 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=10432 set=4 caps=10376 reports=0
+EINTIM: mapper thread loops=696 phase=4
+EINTIM: alive t=115 write=139 read=138 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=11035 set=4 caps=10976 reports=0
+EINTIM: mapper thread loops=746 phase=4
+EINTIM: alive t=120 write=141 read=140 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=11637 set=4 caps=11576 reports=0
+EINTIM: mapper thread loops=796 phase=4
+EINTIM: alive t=125 write=143 read=142 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=12240 set=4 caps=12176 reports=0
+EINTIM: mapper thread loops=845 phase=4
+EINTIM: alive t=130 write=145 read=144 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=12842 set=4 caps=12776 reports=0
+EINTIM: mapper thread loops=895 phase=4
+EINTIM: alive t=135 write=147 read=146 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=13445 set=4 caps=13376 reports=0
+EINTIM: mapper thread loops=944 phase=4
+EINTIM: alive t=140 write=149 read=148 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=14047 set=4 caps=13976 reports=0
+EINTIM: mapper thread loops=994 phase=4
+EINTIM: alive t=145 write=151 read=150 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=14650 set=4 caps=14576 reports=0
+EINTIM: mapper thread loops=1044 phase=4
+EINTIM: alive t=150 write=153 read=152 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=15252 set=4 caps=15176 reports=0
+EINTIM: mapper thread loops=1094 phase=4
+EINTIM: alive t=155 write=155 read=154 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=15854 set=4 caps=15776 reports=0
+EINTIM: mapper thread loops=1143 phase=4
+EINTIM: alive t=160 write=157 read=156 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16456 set=4 caps=16375 reports=0
+EINTIM: mapper thread loops=1193 phase=4
+EINTIM: alive t=165 write=159 read=158 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=17059 set=4 caps=16976 reports=0
+EINTIM: mapper thread loops=1242 phase=4
+EINTIM: alive t=170 write=161 read=160 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=17662 set=4 caps=17576 reports=0
+EINTIM: mapper thread loops=1292 phase=4
+EINTIM: alive t=175 write=163 read=162 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=18264 set=4 caps=18176 reports=0
+EINTIM: mapper thread loops=1342 phase=4
+EINTIM: alive t=180 write=165 read=164 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=18867 set=4 caps=18776 reports=0
+EINTIM: mapper thread loops=1391 phase=4
+EINTIM: alive t=185 write=167 read=166 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=19469 set=4 caps=19376 reports=0
+EINTIM: mapper thread loops=1441 phase=4
+EINTIM: alive t=190 write=169 read=168 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=20072 set=4 caps=19976 reports=0
+EINTIM: mapper thread loops=1491 phase=4
+EINTIM: alive t=195 write=171 read=170 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=20674 set=4 caps=20576 reports=0
+EINTIM: mapper thread loops=1540 phase=4
+EINTIM: alive t=200 write=173 read=172 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=21276 set=4 caps=21175 reports=0
+EINTIM: mapper thread loops=1590 phase=4
+EINTIM: alive t=205 write=175 read=174 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=21879 set=4 caps=21776 reports=0
+EINTIM: mapper thread loops=1640 phase=4
+EINTIM: alive t=210 write=177 read=176 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=22482 set=4 caps=22376 reports=0
+EINTIM: mapper thread loops=1689 phase=4
+EINTIM: alive t=215 write=179 read=178 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=23084 set=4 caps=22976 reports=0
+EINTIM: mapper thread loops=1739 phase=4
+EINTIM: alive t=220 write=181 read=180 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=23687 set=4 caps=23576 reports=0
+EINTIM: mapper thread loops=1789 phase=4
+EINTIM: alive t=225 write=183 read=182 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=24289 set=4 caps=24176 reports=0
+EINTIM: mapper thread loops=1838 phase=4
+EINTIM: alive t=230 write=185 read=184 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=24892 set=4 caps=24776 reports=0
+EINTIM: mapper thread loops=1888 phase=4
+EINTIM: alive t=235 write=187 read=186 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=25494 set=4 caps=25376 reports=0
+EINTIM: mapper thread loops=1938 phase=4
+EINTIM: alive t=240 write=189 read=188 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=26097 set=4 caps=25976 reports=0
+EINTIM: mapper thread loops=1987 phase=4
+EINTIM: alive t=245 write=191 read=190 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=26699 set=4 caps=26576 reports=0
+EINTIM: mapper thread loops=2037 phase=4
+EINTIM: alive t=250 write=193 read=192 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=27302 set=4 caps=27176 reports=0
+EINTIM: mapper thread loops=2087 phase=4
+EINTIM: alive t=255 write=195 read=194 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=27904 set=4 caps=27776 reports=0
+EINTIM: mapper thread loops=2137 phase=4
+EINTIM: alive t=260 write=197 read=196 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=28507 set=4 caps=28376 reports=0
+EINTIM: mapper thread loops=2186 phase=4
+EINTIM: alive t=265 write=199 read=198 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=29109 set=4 caps=28976 reports=0
+EINTIM: mapper thread loops=2236 phase=4
+EINTIM: alive t=270 write=201 read=200 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=29711 set=4 caps=29575 reports=0
+EINTIM: mapper thread loops=2286 phase=4
+EINTIM: alive t=275 write=203 read=202 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=30314 set=4 caps=30176 reports=0
+EINTIM: mapper thread loops=2335 phase=4
+EINTIM: alive t=280 write=205 read=204 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=30917 set=4 caps=30776 reports=0
+EINTIM: mapper thread loops=2385 phase=4
+EINTIM: alive t=285 write=207 read=206 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=31519 set=4 caps=31376 reports=0
+EINTIM: mapper thread loops=2435 phase=4
+EINTIM: alive t=290 write=209 read=208 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=32122 set=4 caps=31976 reports=0
+EINTIM: mapper thread loops=2484 phase=4
+EINTIM: alive t=295 write=211 read=210 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=32724 set=4 caps=32576 reports=0
+EINTIM: mapper thread loops=2534 phase=4
+EINTIM: alive t=300 write=213 read=212 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=33326 set=4 caps=33176 reports=0
+EINTIM: mapper thread loops=2584 phase=4
+EINTIM: alive t=305 write=215 read=214 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=33929 set=4 caps=33776 reports=0
+EINTIM: mapper thread loops=2633 phase=4
+EINTIM: alive t=310 write=217 read=216 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=34531 set=4 caps=34376 reports=0
+EINTIM: mapper thread loops=2683 phase=4
+EINTIM: alive t=315 write=219 read=218 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=35134 set=4 caps=34976 reports=0
+EINTIM: mapper thread loops=2733 phase=4
+EINTIM: alive t=320 write=221 read=220 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=35736 set=4 caps=35576 reports=0
+EINTIM: mapper thread loops=2782 phase=4
+EINTIM: alive t=325 write=223 read=222 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=36339 set=4 caps=36176 reports=0
+EINTIM: mapper thread loops=2832 phase=4
+EINTIM: alive t=330 write=225 read=224 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=36941 set=4 caps=36776 reports=0
+EINTIM: mapper thread loops=2882 phase=4
+EINTIM: alive t=335 write=227 read=226 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=37544 set=4 caps=37376 reports=0
+EINTIM: mapper thread loops=2931 phase=4
+EINTIM: alive t=340 write=229 read=228 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=38146 set=4 caps=37976 reports=0
+EINTIM: mapper thread loops=2981 phase=4
+EINTIM: alive t=345 write=231 read=230 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=38749 set=4 caps=38576 reports=0
+EINTIM: mapper thread loops=3031 phase=4
+EINTIM: alive t=350 write=233 read=232 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=39351 set=4 caps=39176 reports=0
+EINTIM: mapper thread loops=3080 phase=4
+EINTIM: alive t=355 write=235 read=234 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=39954 set=4 caps=39776 reports=0
+EINTIM: mapper thread loops=3130 phase=4
+EINTIM: alive t=360 write=237 read=236 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=40556 set=4 caps=40376 reports=0
+EINTIM: mapper thread loops=3180 phase=4
+EINTIM: alive t=365 write=239 read=238 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=41158 set=4 caps=40975 reports=0
+EINTIM: mapper thread loops=3229 phase=4
+EINTIM: alive t=370 write=241 read=240 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=41761 set=4 caps=41576 reports=0
+EINTIM: mapper thread loops=3279 phase=4
+EINTIM: alive t=375 write=243 read=242 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=42364 set=4 caps=42176 reports=0
+EINTIM: mapper thread loops=3329 phase=4
+EINTIM: alive t=380 write=245 read=244 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=42966 set=4 caps=42776 reports=0
+EINTIM: mapper thread loops=3378 phase=4
+EINTIM: alive t=385 write=247 read=246 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=43569 set=4 caps=43376 reports=0
+EINTIM: mapper thread loops=3428 phase=4
+EINTIM: alive t=390 write=249 read=248 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=44171 set=4 caps=43976 reports=0
+EINTIM: mapper thread loops=3478 phase=4
+EINTIM: alive t=395 write=251 read=250 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=44774 set=4 caps=44576 reports=0
+EINTIM: mapper thread loops=3527 phase=4
+EINTIM: alive t=400 write=253 read=252 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=45376 set=4 caps=45176 reports=0
+EINTIM: mapper thread loops=3577 phase=4
+EINTIM: alive t=405 write=255 read=254 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=45979 set=4 caps=45776 reports=0
+EINTIM: mapper thread loops=3627 phase=4
+EINTIM: alive t=410 write=257 read=256 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=46581 set=4 caps=46376 reports=0
+EINTIM: mapper thread loops=3676 phase=4
+EINTIM: alive t=415 write=259 read=258 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=47184 set=4 caps=46976 reports=0
+EINTIM: mapper thread loops=3726 phase=4
+EINTIM: alive t=420 write=261 read=260 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=47785 set=4 caps=47575 reports=0
+EINTIM: mapper thread loops=3776 phase=4
+EINTIM: alive t=425 write=263 read=262 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=48386 set=4 caps=48174 reports=0
+EINTIM: mapper thread loops=3825 phase=4
+EINTIM: alive t=430 write=265 read=264 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=48989 set=4 caps=48774 reports=0
+EINTIM: mapper thread loops=3875 phase=4
+EINTIM: alive t=435 write=267 read=266 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=49591 set=4 caps=49374 reports=0
+EINTIM: mapper thread loops=3925 phase=4
+EINTIM: alive t=440 write=269 read=268 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=50195 set=4 caps=49975 reports=0
+EINTIM: mapper thread loops=3974 phase=4
+EINTIM: alive t=445 write=271 read=270 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=50796 set=4 caps=50574 reports=0
+EINTIM: mapper thread loops=4024 phase=4
+EINTIM: alive t=450 write=273 read=272 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=51399 set=4 caps=51174 reports=0
+EINTIM: mapper thread loops=4074 phase=4
+EINTIM: alive t=455 write=275 read=274 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=52001 set=4 caps=51774 reports=0
+EINTIM: mapper thread loops=4123 phase=4
+EINTIM: alive t=460 write=277 read=276 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=52606 set=4 caps=52376 reports=0
+EINTIM: mapper thread loops=4173 phase=4
+EINTIM: alive t=465 write=279 read=278 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=53208 set=4 caps=52976 reports=0
+EINTIM: mapper thread loops=4223 phase=4
+EINTIM: alive t=470 write=281 read=280 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=53811 set=4 caps=53576 reports=0
+EINTIM: mapper thread loops=4272 phase=4
+EINTIM: alive t=475 write=283 read=282 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=54413 set=4 caps=54176 reports=0
+EINTIM: mapper thread loops=4322 phase=4
+EINTIM: alive t=480 write=285 read=284 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=55016 set=4 caps=54776 reports=0
+EINTIM: mapper thread loops=4372 phase=4
+EINTIM: alive t=485 write=287 read=286 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=55618 set=4 caps=55376 reports=0
+EINTIM: mapper thread loops=4421 phase=4
+EINTIM: alive t=490 write=289 read=288 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=56221 set=4 caps=55976 reports=0
+EINTIM: mapper thread loops=4471 phase=4
+EINTIM: alive t=495 write=291 read=290 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=56823 set=4 caps=56576 reports=0
+EINTIM: mapper thread loops=4521 phase=4
+EINTIM: alive t=500 write=293 read=292 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=57426 set=4 caps=57176 reports=0
+EINTIM: mapper thread loops=4570 phase=4
+EINTIM: alive t=505 write=295 read=294 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=58028 set=4 caps=57776 reports=0
+EINTIM: mapper thread loops=4620 phase=4
+EINTIM: alive t=510 write=297 read=296 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=58631 set=4 caps=58376 reports=0
+EINTIM: mapper thread loops=4670 phase=4
+EINTIM: alive t=515 write=299 read=298 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=59233 set=4 caps=58976 reports=0
+EINTIM: mapper thread loops=4719 phase=4
+EINTIM: alive t=520 write=301 read=300 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=59836 set=4 caps=59576 reports=0
+EINTIM: mapper thread loops=4769 phase=4
+EINTIM: alive t=525 write=303 read=302 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=60438 set=4 caps=60176 reports=0
+EINTIM: mapper thread loops=4819 phase=4
+EINTIM: alive t=530 write=305 read=304 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=61041 set=4 caps=60776 reports=0
+EINTIM: mapper thread loops=4868 phase=4
+EINTIM: alive t=535 write=307 read=306 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=61643 set=4 caps=61376 reports=0
+EINTIM: mapper thread loops=4918 phase=4
+EINTIM: alive t=540 write=309 read=308 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=62246 set=4 caps=61976 reports=0
+EINTIM: mapper thread loops=4967 phase=4
+EINTIM: alive t=545 write=311 read=310 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=62848 set=4 caps=62576 reports=0
+EINTIM: mapper thread loops=5017 phase=4
+EINTIM: alive t=550 write=313 read=312 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=63448 set=4 caps=63174 reports=0
+EINTIM: mapper thread loops=5067 phase=4
+EINTIM: alive t=555 write=315 read=314 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=64052 set=4 caps=63775 reports=0
+EINTIM: mapper thread loops=5117 phase=4
+EINTIM: alive t=560 write=317 read=316 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=64655 set=4 caps=64376 reports=0
+EINTIM: mapper thread loops=5166 phase=4
+EINTIM: alive t=565 write=319 read=318 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=65258 set=4 caps=64976 reports=0
+EINTIM: mapper thread loops=5216 phase=4
+EINTIM: alive t=570 write=321 read=320 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=65860 set=4 caps=65576 reports=0
+EINTIM: mapper thread loops=5266 phase=4
+EINTIM: alive t=575 write=323 read=322 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=66463 set=4 caps=66176 reports=0
+EINTIM: mapper thread loops=5315 phase=4
+EINTIM: alive t=580 write=325 read=324 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=67064 set=4 caps=66775 reports=0
+EINTIM: mapper thread loops=5365 phase=4
+EINTIM: alive t=585 write=327 read=326 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=67666 set=4 caps=67374 reports=0
+EINTIM: mapper thread loops=5414 phase=4
+EINTIM: alive t=590 write=329 read=328 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=68268 set=4 caps=67974 reports=0
+EINTIM: mapper thread loops=5464 phase=4
+EINTIM: alive t=595 write=331 read=330 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=68871 set=4 caps=68574 reports=0
+EINTIM: mapper thread loops=5514 phase=4
+EINTIM: alive t=600 write=333 read=332 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=69471 set=4 caps=69172 reports=0
+EINTIM: mapper thread loops=5563 phase=4
+EINTIM: alive t=605 write=335 read=334 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=70075 set=4 caps=69773 reports=0
+EINTIM: mapper thread loops=5613 phase=4
+EINTIM: alive t=610 write=337 read=336 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=70678 set=4 caps=70374 reports=0
+EINTIM: mapper thread loops=5663 phase=4
+EINTIM: alive t=615 write=339 read=338 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=71279 set=4 caps=70972 reports=0
+EINTIM: mapper thread loops=5712 phase=4
+EINTIM: alive t=620 write=341 read=340 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=71883 set=4 caps=71574 reports=0
+EINTIM: mapper thread loops=5762 phase=4
+EINTIM: alive t=625 write=343 read=342 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=72748 set=4 caps=72174 reports=0
+EINTIM: mapper thread loops=5812 phase=4
+EINTIM: alive t=630 write=345 read=344 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=73650 set=4 caps=72774 reports=0
+EINTIM: mapper thread loops=5862 phase=4
+EINTIM: alive t=635 write=347 read=346 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=74550 set=4 caps=73372 reports=0
+EINTIM: mapper thread loops=5911 phase=4
+EINTIM: alive t=640 write=349 read=348 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=75455 set=4 caps=73974 reports=0
+EINTIM: mapper thread loops=5961 phase=4
+EINTIM: alive t=645 write=351 read=350 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=76355 set=4 caps=74572 reports=0
+EINTIM: mapper thread loops=6011 phase=4
+EINTIM: alive t=650 write=353 read=352 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=77260 set=4 caps=75174 reports=0
+EINTIM: mapper thread loops=6060 phase=4
+EINTIM: alive t=655 write=355 read=354 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=78163 set=4 caps=75774 reports=0
+EINTIM: mapper thread loops=6110 phase=4
+EINTIM: alive t=660 write=357 read=356 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=79065 set=4 caps=76374 reports=0
+EINTIM: mapper thread loops=6160 phase=4
+EINTIM: alive t=665 write=359 read=358 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=79968 set=4 caps=76974 reports=0
+EINTIM: mapper thread loops=6209 phase=4
+EINTIM: alive t=670 write=361 read=360 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=80870 set=4 caps=77574 reports=0
+EINTIM: mapper thread loops=6259 phase=4
+EINTIM: alive t=675 write=363 read=362 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=81772 set=4 caps=78174 reports=0
+EINTIM: mapper thread loops=6309 phase=4
+EINTIM: alive t=680 write=365 read=364 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=82675 set=4 caps=78774 reports=0
+EINTIM: mapper thread loops=6358 phase=4
+EINTIM: alive t=685 write=367 read=366 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=83577 set=4 caps=79374 reports=0
+EINTIM: mapper thread loops=6408 phase=4
+EINTIM: alive t=690 write=369 read=368 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=84480 set=4 caps=79974 reports=0
+EINTIM: mapper thread loops=6458 phase=4
+EINTIM: alive t=695 write=371 read=370 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=85382 set=4 caps=80574 reports=0
+EINTIM: mapper thread loops=6507 phase=4
+EINTIM: alive t=700 write=373 read=372 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=86285 set=4 caps=81174 reports=0
+EINTIM: mapper thread loops=6557 phase=4
+EINTIM: alive t=705 write=375 read=374 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=87187 set=4 caps=81774 reports=0
+EINTIM: mapper thread loops=6607 phase=4
+EINTIM: alive t=710 write=377 read=376 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=88090 set=4 caps=82374 reports=0
+EINTIM: mapper thread loops=6657 phase=4
+EINTIM: alive t=715 write=379 read=378 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=88992 set=4 caps=82974 reports=0
+EINTIM: mapper thread loops=6706 phase=4
+EINTIM: alive t=720 write=381 read=380 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=89895 set=4 caps=83574 reports=0
+EINTIM: mapper thread loops=6756 phase=4
+EINTIM: alive t=725 write=383 read=382 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=90797 set=4 caps=84174 reports=0
+EINTIM: mapper thread loops=6806 phase=4
+EINTIM: alive t=730 write=385 read=384 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=91700 set=4 caps=84774 reports=0
+EINTIM: mapper thread loops=6855 phase=4
+EINTIM: alive t=735 write=387 read=386 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=92602 set=4 caps=85374 reports=0
+EINTIM: mapper thread loops=6905 phase=4
+EINTIM: alive t=740 write=389 read=388 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=93505 set=4 caps=85974 reports=0
+EINTIM: mapper thread loops=6955 phase=4
+EINTIM: alive t=745 write=391 read=390 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=94407 set=4 caps=86574 reports=0
+EINTIM: mapper thread loops=7004 phase=4
+EINTIM: alive t=750 write=393 read=392 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=95310 set=4 caps=87174 reports=0
+EINTIM: mapper thread loops=7054 phase=4
+EINTIM: alive t=755 write=395 read=394 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=96215 set=4 caps=87776 reports=0
+EINTIM: mapper thread loops=7104 phase=4
+EINTIM: alive t=760 write=397 read=396 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=97118 set=4 caps=88376 reports=0
+EINTIM: mapper thread loops=7153 phase=4
+EINTIM: alive t=765 write=399 read=398 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=98020 set=4 caps=88976 reports=0
+EINTIM: mapper thread loops=7203 phase=4
+EINTIM: alive t=770 write=401 read=400 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=98923 set=4 caps=89576 reports=0
+EINTIM: mapper thread loops=7253 phase=4
+EINTIM: alive t=775 write=403 read=402 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=99825 set=4 caps=90176 reports=0
+EINTIM: mapper thread loops=7302 phase=4
+EINTIM: alive t=780 write=405 read=404 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=100728 set=4 caps=90776 reports=0
+EINTIM: mapper thread loops=7352 phase=4
+EINTIM: alive t=785 write=407 read=406 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=101630 set=4 caps=91376 reports=0
+EINTIM: mapper thread loops=7402 phase=4
+EINTIM: alive t=790 write=409 read=408 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=102534 set=4 caps=91976 reports=0
+EINTIM: mapper thread loops=7451 phase=4
+EINTIM: alive t=795 write=411 read=410 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=103435 set=4 caps=92576 reports=0
+EINTIM: mapper thread loops=7501 phase=4
+EINTIM: alive t=800 write=413 read=412 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=104338 set=4 caps=93176 reports=0
+EINTIM: mapper thread loops=7551 phase=4
+EINTIM: alive t=805 write=415 read=414 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=105240 set=4 caps=93776 reports=0
+EINTIM: mapper thread loops=7600 phase=4
+EINTIM: alive t=810 write=417 read=416 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=106143 set=4 caps=94376 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: mapper thread loops=7650 phase=4
+EINTIM: alive t=815 write=420 read=419 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=107045 set=4 caps=94976 reports=0
+EINTIM: USB config descriptor done: VID 045E PID 028E status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 045E PID 028E config 1 status 00000000 after 0 ms
+EINTIM: HID init: no 03/00/00 interface with a HID descriptor (first: 04 FF 21), skipping
+EINTIM: USB match: VID 045E PID 028E if 0 class FF/5D/01 -> 801626C8 XInput (FF/5D)
+EINTIM: USB add complete: handle E1EBF9B0 status C0051012 (rejeitado) VID 045E PID 028E
+EINTIM: mapper thread loops=7700 phase=4
+EINTIM: alive t=820 write=427 read=426 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=107858 set=4 caps=95576 reports=0
+EINTIM: mapper thread loops=7749 phase=4
+EINTIM: alive t=825 write=429 read=428 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=108461 set=4 caps=96176 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 2345 PID E037 status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 2345 PID E037 config 1 status 00000000 after 0 ms
+EINTIM: USB match: VID 2345 PID E037 if 0 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFAA0
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF165
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF177
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 0 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: Hardcoded layout: EasySMX X05 (DInput) (interface 0)
+EINTIM: Controller detected. Initialising custom handler.
+Assigning controller to index 0
+EINTIM: Registered virtual controller inside XAM with index: 1.
+EINTIM: first interrupt transfer queued: ABD0F0 (endpoint 81, packet 32)
+EINTIM: USB match: VID 2345 PID E037 if 1 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFA90
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF185
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF197
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 1 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: EasySMX X05 (DInput): interface 1 is not the gamepad one, passing it on
+EINTIM: No report descriptor read for this interface, passing it on
+EINTIM: Unrelated USB Device. Calling original...
+EINTIM: USB add complete: handle E1EBFA90 status C0000001 (rejeitado) VID 2345 PID E037
+EINTIM: first call: XInputdReadState (our context)
+EINTIM: report 1 from EasySMX X05 (DInput): status 0 bytes 07 85 7D 80 77 08 00 00 00 00
+EINTIM: report 1 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 2 from EasySMX X05 (DInput): status 0 bytes 07 85 7D 80 77 08 00 00 00 00
+EINTIM: report 2 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 3 from EasySMX X05 (DInput): status 0 bytes 07 86 7D 80 77 08 00 00 00 00
+EINTIM: report 3 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 4 from EasySMX X05 (DInput): status 0 bytes 07 86 7D 80 77 08 00 00 00 00
+EINTIM: report 4 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 5 from EasySMX X05 (DInput): status 0 bytes 07 88 7D 80 77 08 00 00 00 00
+EINTIM: report 5 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 6 from EasySMX X05 (DInput): status 0 bytes 07 8B 7D 80 77 08 00 00 00 00
+EINTIM: report 6 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 7 from EasySMX X05 (DInput): status 0 bytes 07 93 7D 80 77 08 00 00 00 00
+EINTIM: report 7 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: report 8 from EasySMX X05 (DInput): status 0 bytes 07 A4 7D 80 77 08 00 00 00 00
+EINTIM: report 8 requeue ABD0F0 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CD0D0 00000020
+EINTIM: mapper thread loops=7799 phase=4
+EINTIM: alive t=830 write=478 read=477 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=109365 set=4 caps=97256 reports=485
+
+==== boot, log via hidlogh:\ ====
+EINTIM: HELLO from xbox 360 HID controller driver version 0.5 (port 17150), kernel 17150, stage 2, skip "", log root hidlogh:\
+EINTIM: notify patch: ordinal 1183 at 816A2450, +48 = 409A
+EINTIM: notify patch applied, readback 4800
+EINTIM: Running on retail kernel 17150
+EINTIM: check UsbdGetInterfaceDescriptor   800D9418 = 8943000B (esperado 8943000B) ok
+EINTIM: check XamUserBindDeviceCallback    816D83A8 = 7C8B2378 (esperado 7C8B2378) ok
+EINTIM: check UsbdPowerDownNotification    800D9EF8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbdDriverEntry              800D9C38 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbPhysicalPage (lis)        800D9C94 = 3F80801A (esperado 3F80801A) ok
+EINTIM: check UsbPhysicalPage (stw)        800D9C98 = 93FCC8D8 (esperado 93FCC8D8) ok
+EINTIM: check bugcheck 1                   800E1514 = 40820018 (esperado 40820018) ok
+EINTIM: check bugcheck 2                   800DE810 = 40820018 (esperado 40820018) ok
+EINTIM: check registro duplo 1             800D9E30 = 4BF8DC29 (esperado 4BF8DC29) ok
+EINTIM: check registro duplo 2             800D9E20 = 4BF97189 (esperado 4BF97189) ok
+EINTIM: check HidAddDevice                 800E5CD0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check HidRemoveDevice              800E5C90 = 81630000 (esperado 81630000) ok
+EINTIM: check XInputdReadState             800F7B88 = 546B0006 (esperado 546B0006) ok
+EINTIM: check XNotify tipo (cmplwi)        816AAA0C = 2B0A002F (esperado 2B0A002F) ok
+EINTIM: check XNotify tempo (li)           816AAA10 = 39402710 (esperado 39402710) ok
+EINTIM: readback XNotify tipo                 816AAA0C = 2B0A0050
+EINTIM: readback XNotify tempo                816AAA10 = 394005DC
+EINTIM: check UsbMatch (prologo)           800D7170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMatch (lbz class)         800D7190 = 8B7E0005 (esperado 8B7E0005) ok
+EINTIM: readback UsbMatch                     800D7170 = 3C0081F1
+EINTIM: hook on: USB match logger
+EINTIM: check UsbDeviceMatch (prologo)     800D70D8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDeviceMatch (hub)         800D7110 = 2B0A0009 (esperado 2B0A0009) ok
+EINTIM: readback UsbDeviceMatch               800D70D8 = 3C0081F1
+EINTIM: hook on: USB device match logger
+EINTIM: check UsbMsOsReply                 800D8148 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbMsOsReply (node)          800D8154 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbMsOsReply                 800D8148 = 3C0081F1
+EINTIM: check UsbCompatReply               800D80A0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbCompatReply (node)        800D80AC = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbCompatReply               800D80A0 = 3C0081F1
+EINTIM: check UsbSetConfigDone             800D83F8 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbSetConfigDone (node)      800D8404 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbSetConfigDone             800D83F8 = 3C0081F1
+EINTIM: check UsbConfigDescDone            800D8468 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbConfigDescDone (node)     800D8474 = 3BE3FFF4 (esperado 3BE3FFF4) ok
+EINTIM: readback UsbConfigDescDone            800D8468 = 3C0081F1
+EINTIM: check UsbSubmitRequest             800D9190 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbSubmitRequest (lbz)       800D9194 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbTimerCancel               800DA170 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbTimerCancel (ld)          800DA180 = E9630010 (esperado E9630010) ok
+EINTIM: check UsbTimerArm                  800DA2B8 = 3D60800E (esperado 3D60800E) ok
+EINTIM: check UsbTimerArm (stw)            800DA2C0 = 91630004 (esperado 91630004) ok
+EINTIM: 8BitDo string requests enabled
+EINTIM: check UsbDiscard                   800D7D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: check UsbDiscard (retry flag)      800D7D20 = 897F027F (esperado 897F027F) ok
+EINTIM: readback UsbDiscard                   800D7D00 = 3C0081F1
+EINTIM: check UsbdAddDeviceComplete        800D78F0 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: readback UsbdAddDeviceComplete        800D78F0 = 3C0081F1
+EINTIM: hook on: UsbdAddDeviceComplete logger
+EINTIM: hook on: HidAddDevice/HidRemoveDevice
+EINTIM: hook on: XInputdReadState
+EINTIM: hook on: XamInputSetState
+EINTIM: hook on: XamInputGetCapabilitiesEx
+EINTIM: readback HidAddDevice                 800E5CD0 = 3C0081F1
+EINTIM: readback HidRemoveDevice              800E5C90 = 3C0081F1
+EINTIM: readback XInputdReadState             800F7B88 = 3C0081F1
+EINTIM: Hooks installed (skipped: "")
+EINTIM: check WGC len (lwz r11,0x24)       800FA3E8 = 817F0024 (esperado 817F0024) ok
+EINTIM: check WGC len (lwz r29,0x1C)       800FA3EC = 83BF001C (esperado 83BF001C) ok
+EINTIM: check WGC len (cmplwi 0x14)        800FA3F0 = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: check WGC len (stb)                800FA3F4 = 995F0098 (esperado 995F0098) ok
+EINTIM: check WGC len (bne cr6)            800FA3F8 = 409A0164 (esperado 409A0164) ok
+EINTIM: check WGC len (lbz type)           800FA3FC = 897D0000 (esperado 897D0000) ok
+EINTIM: check WGC len (cmplwi 0)           800FA400 = 280B0000 (esperado 280B0000) ok
+EINTIM: check WGC len (lbz length)         800FA408 = 897D0001 (esperado 897D0001) ok
+EINTIM: check WGC len (cmplwi 0x14 b)      800FA40C = 2B0B0014 (esperado 2B0B0014) ok
+EINTIM: readback WGC len (blt cr6)            800FA3F8 = 41980164
+EINTIM: Stage 2: USB reset skipped
+EINTIM: boot scan: ordinal 886 KeCallAndWaitForDpcRoutine at 80071D00 (dump: 80071D00)
+EINTIM: check KeCallAndWaitForDpcRoutine   80071D00 = 7D8802A6 (esperado 7D8802A6) ok
+EINTIM: boot scan: ordinal 880 UsbdGetRootHubDeviceNode at 800D9648 (dump: 800D9648)
+EINTIM: check UsbdGetRootHubDeviceNode     800D9648 = 3D60801A (esperado 3D60801A) ok
+EINTIM: check UsbdGetRootHubDeviceNode     800D964C = 546A103A (esperado 546A103A) ok
+EINTIM: boot scan: ordinal 881 UsbdGetPortDeviceNode at 800D94B0 (dump: 800D94B0)
+EINTIM: check UsbdGetPortDeviceNode        800D94B0 = 89230008 (esperado 89230008) ok
+EINTIM: check UsbdGetPortDeviceNode        800D94B4 = 3D40801A (esperado 3D40801A) ok
+EINTIM: boot scan: ordinal 758 UsbdResetDevice at 800D9A70 (dump: 800D9A70)
+EINTIM: check UsbdResetDevice              800D9A70 = 38800001 (esperado 38800001) ok
+EINTIM: check UsbdResetDevice              800D9A74 = 4BFFFF34 (esperado 4BFFFF34) ok
+EINTIM: boot scan: start (read only)
+EINTIM: boot scan: root nodes E1EBF380 E1EBF980 E1EBF390 E1EBF9D0
+EINTIM: boot pass 0 c1 p3 node E1EBF9A0: 3A12D6E8 owner 910CBC24 4D40020C FF00FFFF flags 4D type 0C VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p0 node E1EBF9C0: 00000000 owner 00000000 0308041B FF051001 flags 03 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p2 node E1EBF9B0: 00000000 owner 00000000 0B40031B FF05FF04 flags 0B type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: boot pass 0 c3 p4 node E1EBF990: 00000000 owner 00000000 1340011B 000509FF flags 13 type 1B VID 0000 PID 0000 (sem descritor)
+EINTIM: GetCapabilitiesEx user 0 -> status 0
+EINTIM: first call: XamInputSetState
+EINTIM: GetCapabilitiesEx user 1 -> status 48F
+EINTIM: GetCapabilitiesEx user 2 -> status 48F
+EINTIM: GetCapabilitiesEx user 3 -> status 48F
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=20 write=96 read=95 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=16 set=4 caps=4 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=25 write=98 read=97 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=454 set=4 caps=440 reports=0
+EINTIM: boot scan: done, 0 reset(s)
+EINTIM: notify: calling XNotifyQueueUI "hiddriver: etapa 2 ativa (ganchos, sem reset USB)"
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=30 write=102 read=100 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=788 set=4 caps=772 reports=0
+EINTIM: notify: XNotifyQueueUI returned
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=35 write=105 read=104 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1391 set=4 caps=1372 reports=0
+EINTIM: mapper thread loops=0 phase=4
+EINTIM: alive t=40 write=107 read=106 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=1995 set=4 caps=1974 reports=0
+EINTIM: mapper: boot delay over
+EINTIM: mapper thread loops=1 phase=4
+EINTIM: alive t=45 write=110 read=109 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=2598 set=4 caps=2574 reports=0
+EINTIM: mapper thread loops=51 phase=4
+EINTIM: alive t=50 write=112 read=111 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=3198 set=4 caps=3172 reports=0
+EINTIM: mapper thread loops=100 phase=4
+EINTIM: alive t=55 write=114 read=113 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=3801 set=4 caps=3772 reports=0
+EINTIM: mapper thread loops=150 phase=4
+EINTIM: alive t=60 write=116 read=115 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=4403 set=4 caps=4372 reports=0
+EINTIM: mapper thread loops=200 phase=4
+EINTIM: alive t=65 write=118 read=117 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=5007 set=4 caps=4973 reports=0
+EINTIM: USB discard: node E1EBF0FC VID 045E PID 02A9 retry flag 0, called from 800D7800
+EINTIM: mapper thread loops=249 phase=4
+EINTIM: alive t=70 write=121 read=120 hits dev=0 if=0 addc=0 hidadd=0 hidrem=0 inact=0 get=5609 set=4 caps=5573 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 045E PID 028E status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 045E PID 028E config 1 status 00000000 after 0 ms
+EINTIM: HID init: no 03/00/00 interface with a HID descriptor (first: 04 FF 21), skipping
+EINTIM: USB match: VID 045E PID 028E if 0 class FF/5D/01 -> 801626C8 XInput (FF/5D)
+EINTIM: USB add complete: handle E1EBF9B0 status C0051012 (rejeitado) VID 045E PID 028E
+EINTIM: mapper thread loops=299 phase=4
+EINTIM: alive t=75 write=129 read=128 hits dev=0 if=1 addc=1 hidadd=0 hidrem=0 inact=0 get=6213 set=4 caps=6174 reports=0
+EINTIM: USB discard: node E1EBEBF4 VID 045E PID 02BC retry flag 0, called from 800DF2AC
+EINTIM: USB config descriptor done: VID 2345 PID E037 status 00000000
+EINTIM: USB SET_CONFIGURATION done: VID 2345 PID E037 config 1 status 00000000 after 0 ms
+EINTIM: USB match: VID 2345 PID E037 if 0 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFAA0
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF165
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF177
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 0 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: Hardcoded layout: EasySMX X05 (DInput) (interface 0)
+EINTIM: Controller detected. Initialising custom handler.
+Assigning controller to index 0
+EINTIM: Registered virtual controller inside XAM with index: 1.
+EINTIM: first interrupt transfer queued: ABBC10 (endpoint 81, packet 32)
+EINTIM: USB match: VID 2345 PID E037 if 1 class 03/00/00 -> 80162254 HID (HidAddDevice)
+EINTIM: HID add device E1EBFA90
+EINTIM: IS USB1.0: 1
+EINTIM: USB device descriptor Pointer: E1EBF148
+EINTIM: USB interface descriptor Pointer: E1EBF185
+EINTIM: USB endpoint interrupt in descriptor Pointer: E1EBF197
+EINTIM: HID device vendor id: 2345, product id: e037
+EINTIM: Interface 1 class 3 subclass 0 protocol 0
+EINTIM: HID device bcdDevice 0100
+EINTIM: EasySMX X05 (DInput): interface 1 is not the gamepad one, passing it on
+EINTIM: No report descriptor read for this interface, passing it on
+EINTIM: Unrelated USB Device. Calling original...
+EINTIM: USB add complete: handle E1EBFA90 status C0000001 (rejeitado) VID 2345 PID E037
+EINTIM: first call: XInputdReadState (our context)
+EINTIM: report 1 from EasySMX X05 (DInput): status 0 bytes 07 FF 8B 85 75 08 00 00 00 00
+EINTIM: report 1 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 2 from EasySMX X05 (DInput): status 0 bytes 07 FF 8B 85 75 08 00 00 00 00
+EINTIM: report 2 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 3 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 3 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 4 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 4 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 5 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 5 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 6 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 6 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 7 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 7 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: report 8 from EasySMX X05 (DInput): status 0 bytes 07 FF 8C 85 75 08 00 00 00 00
+EINTIM: report 8 requeue ABBC10 block E1EC7640 81F12418 E1EC7640 00000000 01000312 781CBBF0 00000020
+EINTIM: mapper thread loops=349 phase=4
+EINTIM: UI healthy for 60 s, boot guard removed
+EINTIM: alive t=80 write=179 read=177 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=7124 set=4 caps=7082 reports=309
+EINTIM: mapper thread loops=398 phase=4
+EINTIM: alive t=85 write=181 read=180 hits dev=0 if=3 addc=3 hidadd=2 hidrem=0 inact=0 get=8332 set=4 caps=8284 reports=935
