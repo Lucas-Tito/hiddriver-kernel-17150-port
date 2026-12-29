@@ -29,7 +29,8 @@
 #define HIDDRIVER_STAGE 2
 #endif
 //   HIDDRIVER_WGC20  1 = let the kernel's wired XInput driver accept reports longer than 20 bytes
-//                    (third-party pads like the Flydigi Vader 4 Pro), 17150 only. Diag letter 'w' skips it.
+//                    (third-party pads like the Flydigi Vader 4 Pro), 17150 only. Diag letter 'w' skips it;
+//                    'k' skips only the default capabilities (sticks of the 8BitDo Ultimate).
 //   HIDDRIVER_BOOTSCAN 1 = after load, read and log the USB port nodes (to pick up controllers
 //                    plugged at boot without the global reset that kills the internal Wi-Fi);
 //                    2 = also reset the nodes no driver claimed, only at stage 2. Diag letter 'v' skips it.
@@ -1762,6 +1763,30 @@ void ApplyWgcEndpointPatch17150() {
 	FlushCodeRange((void*)0x800FA848, 4);
 	LogReadback("WgcAddDevice (b)", (void*)0x800FA848);
 }
+
+// Pads whose XInput interface descriptor says version 1.10 or later must describe themselves: the
+// kernel asks for their capabilities (vendor request C1 01, wValue 0100) and XInputdGetCapabilities
+// answers "pending" until they do. The 8BitDo Ultimate line says 1.10 and is reported as never
+// answering, so the dashboard and Aurora see an unknown device and ignore its sticks and triggers
+// (issue #4, wiredopposite/tusb_gamepad PR #1). Pads that say 1.00 get a standard set at the end of
+// WgcAddDevice instead. Skipping the version test gives everyone that set first: a pad that does
+// answer still replaces it, because the answer goes to the same buffer. dispew/XInputCapsPatch
+// fixes the same thing on 17559, inside the reader; here the reader is not touched.
+void ApplyWgcCapsPatch17150() {
+	bool ok = Expect(0x800FACC0, 0xA17F00A4, 0, "WGC caps (lhz version)") &&
+		Expect(0x800FACC4, 0x2B0B0110, 0, "WGC caps (cmplwi 0x110)") &&
+		Expect(0x800FACC8, 0x4098003C, 0x60000000, "WGC caps (bge cr6)") &&
+		Expect(0x800FACCC, 0x817F00E0, 0, "WGC caps (lwz buffer)") &&
+		Expect(0x800FAD00, 0x9A7F009B, 0, "WGC caps (stb ready)") &&
+		Expect(0x800FAD04, 0x389F006C, 0, "WGC caps (addi)");
+	if (!ok) {
+		DbgPrint("EINTIM: WGC caps patch: pattern differs, nothing written\n");
+		return;
+	}
+	*(DWORD*)0x800FACC8 = 0x60000000; // nop
+	FlushCodeRange((void*)0x800FACC8, 4);
+	LogReadback("WGC caps (nop)", (void*)0x800FACC8);
+}
 #endif // HIDDRIVER_WGC20
 
 #if HIDDRIVER_BOOTSCAN
@@ -2650,6 +2675,8 @@ bool InitDriver(bool resetUsb) {
 		ApplyUsbdAuthPatch17150();
 		ApplyWgcLengthPatch17150();
 		ApplyWgcEndpointPatch17150();
+		if (HookEnabled('k'))
+			ApplyWgcCapsPatch17150();
 		// the hook sits on xam's bind callback, which HidAddDeviceHook also calls (our contexts pass through)
 		XamUserBindDeviceDetour = Detour((void*)XamUserBindDeviceCallback, (void*)XamUserBindDeviceHook);
 		XamUserBindDeviceDetour.Install();
