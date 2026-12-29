@@ -90,6 +90,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Detours.h" />
+    <ClInclude Include="usb_slots.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />

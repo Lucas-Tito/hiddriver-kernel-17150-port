@@ -558,6 +558,8 @@ struct deviceHandle // sizeof=0x4
 	HidControllerExtension* driver;
 };
 
+#include "usb_slots.h" // needs HidControllerExtension
+
 typedef struct _XINPUT_CAPABILITIESEX
 {
 	BYTE                                Type;
@@ -620,7 +622,7 @@ struct Controller {
 	uint32_t deviceContext; // the XInputd device context this controller was bound to in xam
 	ControllerType controllerType;
 	const RawLayout* rawLayout;
-	void* reportData;
+	UsbSlot* slot; // the extension and the report buffer
 } __declspec(align(4));
 
 Controller connectedControllers[4];
@@ -969,7 +971,7 @@ int HidRemoveDeviceHook(deviceHandle* deviceHandle2) {
 	bool found = false;
 	int index = 0;
 	for (int i = 0; i < (sizeof(connectedControllers) / sizeof(Controller)); i++) {
-		if (connectedControllers[i].deviceHandle == deviceHandle2) {
+		if (deviceHandle2 && connectedControllers[i].deviceHandle == deviceHandle2) {
 			found = true;
 			index = i;
 			break;
@@ -989,14 +991,18 @@ int HidRemoveDeviceHook(deviceHandle* deviceHandle2) {
 	if (!deviceHandle2->driver->cleanedUpDone) {
 		deviceHandle2->driver->cleanedUpDone = 1;
 		connectedControllers[index].controllerDriver = nullptr;
-		// Clean up is currently broken, so it leaks up to 1kb of memory on every controller reconnect
+		// Clean up is currently broken: the endpoints stay open in the kernel on every reconnect. The
+		// extension and the report buffer do not leak, they are in the slot (usb_slots.h)
 		/*
 		UsbdQueueCloseEndpoint(deviceHandle2, &deviceHandle2->driver->interruptEndpoint);
 		UsbdQueueCloseDefaultEndpoint(deviceHandle2, &deviceHandle2->driver->defaultEndpoint);
-		UsbdRemoveDeviceComplete(deviceHandle2);
-		delete deviceHandle2->driver;*/
+		UsbdRemoveDeviceComplete(deviceHandle2);*/
 		deviceHandle2->driver = nullptr;
-		free(connectedControllers[index].reportData);
+		// The kernel reuses handles. Left here, this one would match the removal of the next device
+		// that gets it (a keyboard, say): its driver would be skipped and the buffer freed twice.
+		connectedControllers[index].deviceHandle = nullptr;
+		ReleaseUsbSlot(connectedControllers[index].slot);
+		connectedControllers[index].slot = nullptr;
 		DbgPrint("EINTIM: Removed controller with handle %p\n", deviceHandle2);
 		XamUserBindDeviceCallback(0xa7553952 + index, 0x0000000010000005 + index, 0, true, 0);
 		DbgPrint("EINTIM: Removed virtual controller from XAM.\n");
@@ -1089,13 +1095,21 @@ int HidAddDeviceHook(deviceHandle* deviceHandle) {
 			return HidAddDeviceDetour.GetOriginal<decltype(&HidAddDeviceHook)>()(deviceHandle);
 		}
 
+		int packetSize = swap_endianness_16(endpoint_descriptor->wMaxPacketSize) & 0x7FF;
+		UsbSlot* slot = packetSize <= USB_REPORT_MAX ? TakeUsbSlot() : nullptr;
+		if (!slot) {
+			DbgPrint("EINTIM: No USB slot (packet %d)!\n", packetSize);
+			return HidAddDeviceDetour.GetOriginal<decltype(&HidAddDeviceHook)>()(deviceHandle);
+		}
+
 		Controller c = Controller();
+		c.slot = slot;
 		c.controllerType = controllerType;
 		c.rawLayout = rawLayout;
 		c.currentState.hatSwitch = HAT_NEUTRAL;
 		c.currentState.x = c.currentState.y = c.currentState.z = c.currentState.rz = 0x80;
 		c.packetNumber = 0;
-		HidControllerExtension* controllerDriver = new HidControllerExtension();
+		HidControllerExtension* controllerDriver = &slot->ext;
 		c.deviceHandle = deviceHandle;
 
 		controllerDriver->deviceType = 0; // Hid device type, for controllers it's zero.
@@ -1116,16 +1130,18 @@ int HidAddDeviceHook(deviceHandle* deviceHandle) {
 		NTSTATUS status = UsbdOpenDefaultEndpoint(deviceHandle, &controllerDriver->defaultEndpoint);
 		if (NT_ERROR(status)) {
 			DbgPrint("EINTIM: Failed to open control endpoint %x!\n", status);
+			ReleaseUsbSlot(slot);
 			return status;
 		}
 
-		status = UsbdOpenEndpoint(deviceHandle, 3, endpoint_descriptor->bEndpointAddress, swap_endianness_16(endpoint_descriptor->wMaxPacketSize) & 0x7FF, endpoint_descriptor->bInterval, &controllerDriver->interruptEndpoint);
+		status = UsbdOpenEndpoint(deviceHandle, 3, endpoint_descriptor->bEndpointAddress, packetSize, endpoint_descriptor->bInterval, &controllerDriver->interruptEndpoint);
 		if (NT_ERROR(status)) {
 			DbgPrint("EINTIM: Failed to open interrupt endpoint %x!\n", status);
+			ReleaseUsbSlot(slot);
 			return status;
 		}
 		controllerDriver->dwordC = controllerDriver->interruptEndpoint;
-		controllerDriver->packetSize = swap_endianness_16(endpoint_descriptor->wMaxPacketSize) & 0x7FF;
+		controllerDriver->packetSize = packetSize;
 		controllerDriver->byte75 = 1;
 		controllerDriver->byte44 = 33;
 		controllerDriver->byte45 = 10;
@@ -1137,9 +1153,7 @@ int HidAddDeviceHook(deviceHandle* deviceHandle) {
 		controllerDriver->byte34 = 1;
 
 		controllerDriver->interruptHandler = (DWORD)interruptHandler;
-		c.reportData = malloc((swap_endianness_16(endpoint_descriptor->wMaxPacketSize) & 0x7FF) * 2);
-		memset(c.reportData, 0, (swap_endianness_16(endpoint_descriptor->wMaxPacketSize) & 0x7FF) * 2);
-		controllerDriver->interruptData = (DWORD)c.reportData;
+		controllerDriver->interruptData = (DWORD)slot->report;
 
 		c.controllerDriver = controllerDriver;
 

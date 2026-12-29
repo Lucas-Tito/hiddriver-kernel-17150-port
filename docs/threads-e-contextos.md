@@ -48,6 +48,17 @@ dispositivo (`port/logs/teste_correcao.txt`):
 | EasySMX em XInput `045E:028E` | classe FF/5D, XInput | rejeitado `C0051012` (autenticação; é o que o UsbdSecPatch remove) |
 | EasySMX em DInput `2345:E037`, interfaces 0 e 1 | classe 03, `HidAddDevice` | passa pelo nosso gancho; fora da tabela, vai ao original e é rejeitado `C0000001` |
 
+**Memória dos controles (`hiddriver/usb_slots.h`).** Até a v0.7 o próprio `HidAddDevice` quebrava esta regra: `new` e `malloc` ao conectar, `free` ao
+desconectar. O receptor do 8BitDo sai e volta do barramento quando o controle liga, desliga ou dorme, então isso rodava também sem ninguém mexer. Agora
+são 32 lugares fixos de 256 bytes (8 KB, que couberam na sobra da imagem carregada), e o que descansou mais tempo é o primeiro a ser usado. Sai junto um
+segundo defeito: o `HidRemoveDevice` não limpava o `deviceHandle` guardado, e o kernel reaproveita esse endereço. A saída de outro aparelho HID que o
+recebesse (um teclado) era tomada pela do controle, o driver dele não era chamado e a memória era devolvida duas vezes.
+
+- Pacote de entrada maior que 64 bytes (só em USB de alta velocidade) não é mais aceito: o aparelho segue para o driver original.
+- Os canais USB continuam abertos no kernel a cada saída; isso não mudou.
+- `tools/testar_slots.sh` testa os lugares no PC, e falha com `SABOTA=primeiro` e `SABOTA=ocupado`.
+- **Falta validar no console.** Que isso causasse as travas da FreeStyle parada é hipótese.
+
 ### 2. Não esperar dentro de gancho do USB
 
 Uma espera limitada (100 ms, `GetTickCount` + `YieldProcessor`) dentro dos ganchos, para dar tempo
