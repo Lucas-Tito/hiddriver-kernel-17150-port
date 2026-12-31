@@ -57,7 +57,7 @@ recebesse (um teclado) era tomada pela do controle, o driver dele não era chama
 - Pacote de entrada maior que 64 bytes (só em USB de alta velocidade) não é mais aceito: o aparelho segue para o driver original.
 - Os canais USB continuam abertos no kernel a cada saída; isso não mudou.
 - `tools/testar_slots.sh` testa os lugares no PC, e falha com `SABOTA=primeiro` e `SABOTA=ocupado`.
-- Validado no console na v0.8 (conectar, desconectar e o 8BitDo dormindo e acordando, sem travar). Que a versão antiga causasse as travas da FreeStyle parada é hipótese.
+- No console (teste da v0.8, `port/logs/teste_v08.txt`) o código carregou e nada travou, mas todos os controles estavam em XInput, que o driver do próprio kernel atende: nenhum passou pelos lugares fixos, e as cinco saídas HID eram de aparelhos que não são nossos. **Falta conectar e desconectar um controle em DInput** (EasySMX, 8BitDo em DInput). Que a versão antiga causasse as travas da FreeStyle parada é hipótese.
 
 ### 2. Não esperar dentro de gancho do USB
 
