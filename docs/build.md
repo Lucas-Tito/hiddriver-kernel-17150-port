@@ -58,7 +58,7 @@ Com `WGC20=1` (padrão), no 17150, o driver aplica no driver de controles com fi
 - **relatórios com mais de 20 bytes** (PR #123 do upstream), para controles como os Flydigi;
 - **analógicos de quem se anuncia como 1.10** (8BitDo Ultimate, issue #4): o kernel pergunta a esses controles que comandos eles têm e, sem resposta,
   diz ao painel que ainda não sabe; o painel e a Aurora ignoram os analógicos e os gatilhos. O patch dá a todos, na entrada, o conjunto padrão que o
-  kernel já dá aos 1.00. Quem responde continua valendo com a própria resposta. **Falta validar no console**; no diagnóstico, a letra `k` desliga;
+  kernel já dá aos 1.00. Quem responde continua valendo com a própria resposta. Validado no console com o Ultimate C (v0.8); no diagnóstico, a letra `k` desliga;
 - **identidade única para clones**: o 8BitDo 2C e o 3C mandam o mesmo número de série, e o xam
   achava que o segundo era o primeiro voltando. Um gancho no `XamUserBindDeviceCallback` troca a
   identidade só quando outro controle com fio conectado já a usa, pela menor variação livre.

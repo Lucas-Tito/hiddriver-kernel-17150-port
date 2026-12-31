@@ -57,7 +57,7 @@ recebesse (um teclado) era tomada pela do controle, o driver dele não era chama
 - Pacote de entrada maior que 64 bytes (só em USB de alta velocidade) não é mais aceito: o aparelho segue para o driver original.
 - Os canais USB continuam abertos no kernel a cada saída; isso não mudou.
 - `tools/testar_slots.sh` testa os lugares no PC, e falha com `SABOTA=primeiro` e `SABOTA=ocupado`.
-- **Falta validar no console.** Que isso causasse as travas da FreeStyle parada é hipótese.
+- Validado no console na v0.8 (conectar, desconectar e o 8BitDo dormindo e acordando, sem travar). Que a versão antiga causasse as travas da FreeStyle parada é hipótese.
 
 ### 2. Não esperar dentro de gancho do USB
 

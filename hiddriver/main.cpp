@@ -3193,7 +3193,7 @@ BOOL APIENTRY DllMain(HANDLE Handle, DWORD Reason, PVOID Reserved)
 		for (int i = 1, n = 0; stageText[0] && stageText[i] && n < (int)sizeof(g_skipHooks) - 1; i++)
 			if (stageText[i] >= 'a' && stageText[i] <= 'z')
 				g_skipHooks[n++] = stageText[i];
-		DbgPrint("EINTIM: HELLO from xbox 360 HID controller driver version 0.7 (port 17150), kernel %d, stage %d, skip \"%s\", log root %s\n",
+		DbgPrint("EINTIM: HELLO from xbox 360 HID controller driver version 0.8 (port 17150), kernel %d, stage %d, skip \"%s\", log root %s\n",
 			XboxKrnlVersion->Build, g_stage, g_skipHooks, g_logRoot ? g_logRoot : "(none)");
 
 		char guard[64];
